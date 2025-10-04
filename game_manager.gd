@@ -32,5 +32,7 @@ func _on_gavel_gavel_hit():
 	bidding_open = not bidding_open
 	if bidding_open == true:
 		current_bid = target_sales/(paintings_total + 2)
+		print("The new painting will start selling at $" + str(current_bid))
 	else:
 		total_sales = total_sales + current_bid
+		print("Congrats on selling your painting for $" + str(current_bid) + "! You have made $" + str(total_sales) + " so far.")

@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bohp0o2smdkwe"]
+[gd_scene load_steps=4 format=3 uid="uid://bohp0o2smdkwe"]
 
 [ext_resource type="Script" uid="uid://c2mrlu8d75ry4" path="res://gavel.gd" id="1_ep8l3"]
 [ext_resource type="Script" uid="uid://l7wiwo13pb0f" path="res://numpad.gd" id="2_t5y75"]
+[ext_resource type="PackedScene" uid="uid://d0iltvfnuao1q" path="res://NumpadButton.tscn" id="3_se7ci"]
 
 [node name="Desk" type="Node2D"]
 
@@ -14,5 +15,40 @@ offset_bottom = 40.0
 
 [node name="Numpad" type="Node2D" parent="."]
 script = ExtResource("2_t5y75")
+
+[node name="0" parent="Numpad" instance=ExtResource("3_se7ci")]
+
+[node name="1" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 1
+
+[node name="2" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 2
+
+[node name="3" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 3
+
+[node name="4" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 4
+
+[node name="5" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 5
+
+[node name="6" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 6
+
+[node name="7" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 7
+
+[node name="8" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 8
+
+[node name="9" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 9
+
+[node name="Backspace" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 10
+
+[node name="Submit" parent="Numpad" instance=ExtResource("3_se7ci")]
+button_value = 11
 
 [connection signal="button_down" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_button_down"]
