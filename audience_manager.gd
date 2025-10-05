@@ -37,7 +37,7 @@ func raise_paddle():
 	
 
 func _handle_bid_delay_timeout():
-	if randf_range(1.2, 5.3) >= bid_threshold: 
+	if randf_range(1.2, 5.3) >= bid_threshold and game_manager.state != game_manager.bidding_state.CLOSED: 
 		raise_paddle()
 
 		timer.stop()

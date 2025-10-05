@@ -2,6 +2,7 @@ class_name GameManager extends Node2D
 
 @export var audience_manager: AudienceManager
 @export var desk: Desk
+@export var turn_manager: TurnManager
 
 var paintings_sold = 0
 @export var paintings_total = 7
@@ -46,7 +47,10 @@ func _ready() -> void:
 	
 	print(paintings)
 	print("You have " + str(paintings_total) + " paintings. Sell them for at least $" + str(target_sales) + " or face the consequences!")
-	print("Hit the gavel and input a starting bid to begin!")
+	print("Hit the gavel and input the starting price to begin!")
+	
+	DisplayServer.tts_speak("You have " + str(paintings_total) + " paintings. Sell them fast for at least $" + str(target_sales) + " or face the consequences!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+	DisplayServer.tts_speak("Hit the gavel and input the starting price to begin!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
 	
 	next_painting(0)
 	#build out the initialization process, which should:
@@ -65,17 +69,27 @@ func _handle_gavel_hit():
 	elif state == bidding_state.ASKING:
 		if current_bid != 0:
 			state = bidding_state.CLOSED
+			desk.numpad.reminder_timer.stop()
 			sell_painting()
 			print("Congrats on selling your painting for $" + str(current_bid) + "! You have made $" + str(total_sales) + " so far.")
 			current_painting += 1
-			next_painting((current_painting))
-			print("The next painting is valued at $" + str(starting_price) + " (should be $" + str(paintings[current_painting]) + ")")
-			(print(str(state)))
+			if current_painting <= paintings_total - 1:
+				next_painting((current_painting))
+				print("The next painting is valued at $" + str(starting_price) + " (should be $" + str(paintings[current_painting]) + ")")
+				(print(str(state)))
+			else:
+				end_auction()
+				
 	else:
 		pass
 
 func destroy_painting():
-	pass
+	# Painting destruction animation/particle effect
+	current_painting += 1
+	DisplayServer.tts_speak("Oh nooooooo! Took too long!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+	DisplayServer.tts_speak("Try to make it up on the next painting!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+	desk.numpad.reminder_timer.stop()
+	next_painting(current_painting)
 
 func sell_painting():
 	total_sales = total_sales + current_bid
@@ -88,7 +102,17 @@ func next_painting(a: int):
 	new_painting_displayed.emit()
 
 func _handle_ask_accepted():
-	current_bid_display.text = str(current_bid)
+	current_bid_display.set_text(str(current_bid))
+
+func end_auction():
+	#add in logic for displaying/transitioning to score screen
+	if total_sales >= target_sales:
+		#add context specific score text?
+		DisplayServer.tts_speak("Congratulations! The auction house will run another day.", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+	else:
+		#add context specific score text?
+		DisplayServer.tts_speak("You have failed. We must find a new auctioneer.", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+
 # OTHER THINGS TO ADD:
 # UI elements for score
 # Bark manager

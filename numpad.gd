@@ -38,14 +38,14 @@ func keypad_submit():
 				game_manager.state = game_manager.bidding_state.ASKING
 				success_audio_player.play()
 				ask_proposed.emit(proposed_ask)
-				print("asking for $" + str(proposed_ask))
+				print("starting the bidding at $" + str(proposed_ask))
 			else:
 				error_audio_player.play()
 		game_manager.bidding_state.ASKING:
 			if proposed_ask == game_manager.starting_price or proposed_ask == game_manager.current_bid or proposed_ask == audience_manager.current_ask and proposed_ask != 0:
 				success_audio_player.play()
 				ask_proposed.emit(proposed_ask)
-				print("starting the bidding at $" + str(proposed_ask))
+				print("asking for $" + str(proposed_ask))
 			else:
 				error_audio_player.play()
 		game_manager.bidding_state.BID:

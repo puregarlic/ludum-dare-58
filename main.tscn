@@ -42,10 +42,11 @@ texture = ExtResource("2_7mycd")
 position = Vector2(640, 360)
 texture = ExtResource("3_272bh")
 
-[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "current_bid_display")]
+[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "current_bid_display")]
 script = ExtResource("1_ig7tw")
 audience_manager = NodePath("../AudienceManager")
 desk = NodePath("../Desk")
+turn_manager = NodePath("../TurnManager")
 current_bid_display = NodePath("../UI/RichTextLabel")
 
 [node name="Timer" type="Timer" parent="GameManager"]
