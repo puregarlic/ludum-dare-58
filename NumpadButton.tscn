@@ -1,11 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://d0iltvfnuao1q"]
+[gd_scene load_steps=3 format=3 uid="uid://d0iltvfnuao1q"]
 
 [ext_resource type="Script" uid="uid://cj0cg8u5mclxe" path="res://numpad_button.gd" id="1_orrea"]
+[ext_resource type="AudioStream" uid="uid://ctkxotof2clun" path="res://assets/numpad/audio/click.wav" id="2_hixh2"]
 
-[node name="TextureButton" type="TextureButton"]
+[node name="TextureButton" type="TextureButton" node_paths=PackedStringArray("audio_player")]
 script = ExtResource("1_orrea")
+audio_player = NodePath("AudioStreamPlayer2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 region_enabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_hixh2")
+volume_db = 2.385
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]
