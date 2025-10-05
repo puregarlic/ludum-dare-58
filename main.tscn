@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dt4nq0nkmjiit"]
+[gd_scene load_steps=9 format=3 uid="uid://dt4nq0nkmjiit"]
 
 [ext_resource type="Script" uid="uid://b5tcsve1oo5ht" path="res://game_manager.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cvqsf1nlfqwpr" path="res://assets/background/background.png" id="1_lquwl"]
@@ -8,11 +8,29 @@
 [ext_resource type="PackedScene" uid="uid://c1acpop6amvcl" path="res://audience_manager.tscn" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://b8key4hjaldui" path="res://turn_manager.tscn" id="7_272bh"]
 
+[sub_resource type="Theme" id="Theme_272bh"]
+
 [node name="Node2D" type="Node2D"]
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(640, 360)
 texture = ExtResource("1_lquwl")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 434.0
+offset_right = 796.0
+offset_bottom = 457.0
+theme = SubResource("Theme_272bh")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Chairs" type="Node2D" parent="."]
 
@@ -24,8 +42,14 @@ texture = ExtResource("2_7mycd")
 position = Vector2(640, 360)
 texture = ExtResource("3_272bh")
 
-[node name="GameManager" type="Node2D" parent="."]
+[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "current_bid_display")]
 script = ExtResource("1_ig7tw")
+audience_manager = NodePath("../AudienceManager")
+desk = NodePath("../Desk")
+current_bid_display = NodePath("../UI/RichTextLabel")
+
+[node name="Timer" type="Timer" parent="GameManager"]
+wait_time = 300.0
 
 [node name="Desk" parent="." node_paths=PackedStringArray("game_manager", "turn_manager", "audience_manager") instance=ExtResource("2_0xm2m")]
 game_manager = NodePath("../GameManager")

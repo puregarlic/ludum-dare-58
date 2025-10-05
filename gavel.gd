@@ -1,4 +1,4 @@
-extends Node2D
+class_name Gavel extends Node2D
 
 signal gavel_hit
 

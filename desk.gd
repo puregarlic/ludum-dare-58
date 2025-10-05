@@ -4,6 +4,7 @@ class_name Desk extends Control
 @export var game_manager: GameManager
 @export var turn_manager: TurnManager
 @export var audience_manager: AudienceManager
+@export var gavel: Gavel
 
 func _ready() -> void:
 	numpad.turn_manager = turn_manager

@@ -33,13 +33,14 @@
 [ext_resource type="AudioStream" uid="uid://bvto7ghmy8j0o" path="res://assets/gavel/audio/invalid-bet.wav" id="31_v5y5a"]
 [ext_resource type="AudioStream" uid="uid://b7qyt2h17kjea" path="res://assets/gavel/audio/ask-bet.wav" id="32_dnpqj"]
 
-[node name="Desk" type="Control" node_paths=PackedStringArray("numpad")]
+[node name="Desk" type="Control" node_paths=PackedStringArray("numpad", "gavel")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1280.0
 offset_bottom = 720.0
 script = ExtResource("1_yugeg")
 numpad = NodePath("Numpad")
+gavel = NodePath("Gavel")
 
 [node name="Gavel" type="Node2D" parent="." node_paths=PackedStringArray("audio_player")]
 position = Vector2(971, 563)

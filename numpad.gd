@@ -2,7 +2,7 @@ class_name Numpad extends Node2D
 
 var numpad_buffer = Array()
 var proposed_ask: int
-signal ask_proposed
+signal ask_proposed(amount)
 
 #var turn_manager: TurnManager
 var audience_manager: AudienceManager
@@ -25,17 +25,39 @@ func keypad_entry(entry: int):
 	numpad_buffer.append(str(entry))
 
 func keypad_backspace():
-	numpad_buffer.remove_at(-1)
+	if numpad_buffer.size() > 0:
+		numpad_buffer.remove_at(-1)
 
 func keypad_submit():
 	var keypad_output: String = "".join(numpad_buffer)
 	proposed_ask = int(keypad_output) * 1000
 	
-	if proposed_ask > game_manager.current_bid and audience_manager.bid_pending or proposed_ask == game_manager.current_bid:
-		success_audio_player.play()
-		ask_proposed.emit()
-	else:
-		error_audio_player.play()
-
+	match game_manager.state:
+		game_manager.bidding_state.READY:
+			if proposed_ask == game_manager.starting_price:
+				game_manager.state = game_manager.bidding_state.ASKING
+				success_audio_player.play()
+				ask_proposed.emit(proposed_ask)
+				print("asking for $" + str(proposed_ask))
+			else:
+				error_audio_player.play()
+		game_manager.bidding_state.ASKING:
+			if proposed_ask == game_manager.starting_price or proposed_ask == game_manager.current_bid or proposed_ask == audience_manager.current_ask and proposed_ask != 0:
+				success_audio_player.play()
+				ask_proposed.emit(proposed_ask)
+				print("starting the bidding at $" + str(proposed_ask))
+			else:
+				error_audio_player.play()
+		game_manager.bidding_state.BID:
+			if proposed_ask > game_manager.current_bid:
+				game_manager.state = game_manager.bidding_state.ASKING
+				success_audio_player.play()
+				ask_proposed.emit(proposed_ask)
+				print("asking for $" + str(proposed_ask))
+			else:
+				error_audio_player.play()
+		_:
+			error_audio_player.play()
+	
 	reminder_timer.start(-1)
 	numpad_buffer.clear()

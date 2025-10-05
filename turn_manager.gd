@@ -23,16 +23,16 @@ func _ready() -> void:
 func turn_timer_animation():
 	pass
 
-func _speak_ask_proposed():
+func _speak_ask_proposed(amount):
 	var speech_variance = randf()
 	if speech_variance < 0.45:
-		DisplayServer.tts_speak(str(desk.numpad.proposed_ask), voice_id, tts_volume, tts_pitch, tts_number_speed)
+		DisplayServer.tts_speak(str(amount), voice_id, tts_volume, tts_pitch, tts_number_speed)
 	elif speech_variance > 0.45 and speech_variance < 0.65:
-		DisplayServer.tts_speak("Do I hear" + str(desk.numpad.proposed_ask), voice_id, tts_volume, tts_pitch, tts_sentence_speed)
+		DisplayServer.tts_speak("Do I hear" + str(amount), voice_id, tts_volume, tts_pitch, tts_sentence_speed)
 	elif speech_variance > 0.65 and speech_variance < 0.8:
-		DisplayServer.tts_speak(str(desk.numpad.proposed_ask) + ", anybody?", voice_id, tts_volume, tts_pitch, tts_sentence_speed)
+		DisplayServer.tts_speak(str(amount) + ", anybody?", voice_id, tts_volume, tts_pitch, tts_sentence_speed)
 	else:
-		DisplayServer.tts_speak("Can I get a" + str(desk.numpad.proposed_ask), voice_id, tts_volume, tts_pitch, tts_sentence_speed)
+		DisplayServer.tts_speak("Can I get a" + str(amount), voice_id, tts_volume, tts_pitch, tts_sentence_speed)
 
 func _handle_ask_accepted():
 	timer.start()
