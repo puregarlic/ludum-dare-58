@@ -1,11 +1,38 @@
-[gd_scene load_steps=2 format=3 uid="uid://c1acpop6amvcl"]
+[gd_scene load_steps=5 format=3 uid="uid://c1acpop6amvcl"]
 
 [ext_resource type="Script" uid="uid://b1p0muntqup8a" path="res://audience_manager.gd" id="1_pl31w"]
+[ext_resource type="Texture2D" uid="uid://cpj3xw8js3h3" path="res://assets/chairs/chairs_back.png" id="2_rhx06"]
+[ext_resource type="PackedScene" uid="uid://dnuvh3k5qxs63" path="res://art_collector.tscn" id="3_rhx06"]
+[ext_resource type="Texture2D" uid="uid://d03ot1f34pyhu" path="res://assets/chairs/chairs_front.png" id="4_mrkjv"]
 
-[node name="AudienceManager" type="Node2D" node_paths=PackedStringArray("desk", "timer", "game_manager")]
+[node name="AudienceManager" type="Node2D" node_paths=PackedStringArray("timer")]
 script = ExtResource("1_pl31w")
-desk = NodePath("")
 timer = NodePath("BidDelayTimer")
-game_manager = NodePath("")
+
+[node name="Chairs" type="Node2D" parent="."]
+
+[node name="ChairsBack" type="Sprite2D" parent="Chairs"]
+position = Vector2(640, 360)
+texture = ExtResource("2_rhx06")
 
 [node name="BidDelayTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ArtCollector" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(182, 135)
+
+[node name="ArtCollector2" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(415, 135)
+
+[node name="ArtCollector3" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(668, 135)
+
+[node name="ChairsFront" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("4_mrkjv")
+
+[node name="ArtCollector4" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(252, 157)
+
+[node name="ArtCollector5" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(589, 157)

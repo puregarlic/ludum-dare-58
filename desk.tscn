@@ -177,6 +177,7 @@ button_value = 11
 
 [node name="ReminderTimer" type="Timer" parent="Numpad"]
 wait_time = 7.0
+one_shot = true
 
 [node name="ErrorSoundPlayer" type="AudioStreamPlayer2D" parent="Numpad"]
 stream = ExtResource("31_v5y5a")

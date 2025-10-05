@@ -66,10 +66,12 @@ func _handle_gavel_hit():
 	if state == bidding_state.CLOSED:
 		state = bidding_state.READY
 		print(str(state))
+		current_bid_display.set_text("Starting price: $" + str(starting_price))
 	elif state == bidding_state.ASKING:
 		if current_bid != 0:
 			state = bidding_state.CLOSED
 			desk.numpad.reminder_timer.stop()
+			current_bid_display.set_text("Sold for $" + str(current_bid) + "!")
 			sell_painting()
 			print("Congrats on selling your painting for $" + str(current_bid) + "! You have made $" + str(total_sales) + " so far.")
 			current_painting += 1
@@ -102,7 +104,7 @@ func next_painting(a: int):
 	new_painting_displayed.emit()
 
 func _handle_ask_accepted():
-	current_bid_display.set_text(str(current_bid))
+	current_bid_display.set_text("Current bid: $" + str(current_bid))
 
 func end_auction():
 	#add in logic for displaying/transitioning to score screen
