@@ -1,6 +1,7 @@
-[gd_scene load_steps=29 format=3 uid="uid://bohp0o2smdkwe"]
+[gd_scene load_steps=30 format=3 uid="uid://bohp0o2smdkwe"]
 
 [ext_resource type="Script" uid="uid://c2mrlu8d75ry4" path="res://gavel.gd" id="1_ep8l3"]
+[ext_resource type="Script" uid="uid://d2ophrxm0wtr6" path="res://desk.gd" id="1_yugeg"]
 [ext_resource type="Script" uid="uid://l7wiwo13pb0f" path="res://numpad.gd" id="2_t5y75"]
 [ext_resource type="PackedScene" uid="uid://d0iltvfnuao1q" path="res://NumpadButton.tscn" id="3_se7ci"]
 [ext_resource type="Texture2D" uid="uid://cepssq6wpywy5" path="res://assets/numpad/zero.png" id="4_tm3w8"]
@@ -29,11 +30,13 @@
 [ext_resource type="Texture2D" uid="uid://bwhf5712gd67h" path="res://assets/numpad/ask.png" id="27_unpof"]
 [ext_resource type="Texture2D" uid="uid://cxwxmqnnbyl3s" path="res://assets/numpad/ask-depressed.png" id="28_4l1rv"]
 
-[node name="Desk" type="Control"]
+[node name="Desk" type="Control" node_paths=PackedStringArray("numpad")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1280.0
 offset_bottom = 720.0
+script = ExtResource("1_yugeg")
+numpad = NodePath("Numpad")
 
 [node name="Gavel" type="Node2D" parent="."]
 script = ExtResource("1_ep8l3")

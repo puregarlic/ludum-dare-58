@@ -1,4 +1,4 @@
-extends Node2D
+class_name GameManager extends Node2D
 
 var paintings_sold = 0
 var paintings_total = 0
