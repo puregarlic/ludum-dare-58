@@ -6,7 +6,9 @@ var swinging
 var click_radius = 32 # will need to determine click radius based on sprite size -- should be equal
 var swing_threshold = 64 # will also need to scale this based on sprite size
 var swing_start = Vector2(0, 0)
+
 @export var gavel_root_position = Vector2(0, 0)
+@export var audio_player: AudioStreamPlayer2D
 
 #func _input(event: InputEvent) -> void:
 	#if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -26,4 +28,5 @@ var swing_start = Vector2(0, 0)
 
 
 func _on_texture_button_button_down() -> void:
+	audio_player.play()
 	gavel_hit.emit()

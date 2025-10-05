@@ -1,10 +1,11 @@
-[gd_scene load_steps=30 format=3 uid="uid://bohp0o2smdkwe"]
+[gd_scene load_steps=31 format=3 uid="uid://bohp0o2smdkwe"]
 
 [ext_resource type="Script" uid="uid://c2mrlu8d75ry4" path="res://gavel.gd" id="1_ep8l3"]
 [ext_resource type="Script" uid="uid://d2ophrxm0wtr6" path="res://desk.gd" id="1_yugeg"]
 [ext_resource type="Script" uid="uid://l7wiwo13pb0f" path="res://numpad.gd" id="2_t5y75"]
 [ext_resource type="PackedScene" uid="uid://d0iltvfnuao1q" path="res://NumpadButton.tscn" id="3_se7ci"]
 [ext_resource type="Texture2D" uid="uid://cepssq6wpywy5" path="res://assets/numpad/zero.png" id="4_tm3w8"]
+[ext_resource type="AudioStream" uid="uid://biyqgj25si2ei" path="res://assets/gavel/audio/gavel.wav" id="5_ky68s"]
 [ext_resource type="Texture2D" uid="uid://wkwpo1utjk0q" path="res://assets/numpad/background.png" id="5_r8wvv"]
 [ext_resource type="Texture2D" uid="uid://bci1ygp5qx7r0" path="res://assets/numpad/zero-depressed.png" id="6_d0do2"]
 [ext_resource type="Texture2D" uid="uid://cgrl7q65xeb7d" path="res://assets/numpad/one.png" id="7_yugeg"]
@@ -38,15 +39,19 @@ offset_bottom = 720.0
 script = ExtResource("1_yugeg")
 numpad = NodePath("Numpad")
 
-[node name="Gavel" type="Node2D" parent="."]
+[node name="Gavel" type="Node2D" parent="." node_paths=PackedStringArray("audio_player")]
 position = Vector2(971, 563)
 script = ExtResource("1_ep8l3")
+audio_player = NodePath("GavelAudioPlayer")
 
 [node name="TextureButton" type="TextureButton" parent="Gavel"]
 offset_right = 40.0
 offset_bottom = 40.0
 texture_normal = ExtResource("25_3ueqa")
 texture_pressed = ExtResource("26_e06cl")
+
+[node name="GavelAudioPlayer" type="AudioStreamPlayer2D" parent="Gavel"]
+stream = ExtResource("5_ky68s")
 
 [node name="Numpad" type="Node2D" parent="." node_paths=PackedStringArray("progress_bar")]
 position = Vector2(640, 570)
