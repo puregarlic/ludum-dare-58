@@ -1,4 +1,4 @@
-extends Node2D
+class_name AudienceManager extends Node2D
 
 @export var desk: Desk 
 @export var timer: Timer

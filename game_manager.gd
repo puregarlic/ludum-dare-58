@@ -14,6 +14,7 @@ var total_sales: int = 0
 
 # state tracker for a given painting's auction
 var bidding_open: bool = false
+signal bidding_start
 
 func _ready() -> void:
 	paintings_total = randi_range(7,10)
@@ -23,6 +24,12 @@ func _ready() -> void:
 	#for painting in paintings:
 		#if e <= paintings_total:
 			#paintings.append()
+	
+	#build out the initialization process, which should:
+	# -- generate paintings and assign values
+	# -- start the turn timer/auction timer
+	# ---- also add an auction timer
+	# -- have tts announcement of starting bid and start of auction
 	
 	
 	print("You have " + str(paintings_total) + " paintings. Sell them for at least $" + str(target_sales) + " or face the consequences!")
@@ -35,4 +42,15 @@ func _on_gavel_gavel_hit():
 		print("The new painting will start selling at $" + str(current_bid))
 	else:
 		total_sales = total_sales + current_bid
+		paintings_sold += 1
 		print("Congrats on selling your painting for $" + str(current_bid) + "! You have made $" + str(total_sales) + " so far.")
+
+func destroy_painting():
+	pass
+
+func next_painting():
+	pass
+
+# OTHER THINGS TO ADD:
+# UI elements for score
+# Bark manager

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1acpop6amvcl"]
+
+[ext_resource type="Script" uid="uid://b1p0muntqup8a" path="res://audience_manager.gd" id="1_pl31w"]
+
+[node name="AudienceManager" type="Node2D" node_paths=PackedStringArray("desk", "timer", "game_manager")]
+script = ExtResource("1_pl31w")
+desk = NodePath("")
+timer = NodePath("BidDelayTimer")
+game_manager = NodePath("")
+
+[node name="BidDelayTimer" type="Timer" parent="."]

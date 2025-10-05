@@ -1,11 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://dt4nq0nkmjiit"]
+[gd_scene load_steps=8 format=3 uid="uid://dt4nq0nkmjiit"]
 
 [ext_resource type="Script" uid="uid://b5tcsve1oo5ht" path="res://game_manager.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cvqsf1nlfqwpr" path="res://assets/background/background.png" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bohp0o2smdkwe" path="res://desk.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://cpj3xw8js3h3" path="res://assets/chairs/chairs_back.png" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://d03ot1f34pyhu" path="res://assets/chairs/chairs_front.png" id="3_272bh"]
-[ext_resource type="Script" uid="uid://b1p0muntqup8a" path="res://audience_manager.gd" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://c1acpop6amvcl" path="res://audience_manager.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://b8key4hjaldui" path="res://turn_manager.tscn" id="7_272bh"]
 
 [node name="Node2D" type="Node2D"]
 
@@ -26,11 +27,15 @@ texture = ExtResource("3_272bh")
 [node name="GameManager" type="Node2D" parent="."]
 script = ExtResource("1_ig7tw")
 
-[node name="Desk" parent="." instance=ExtResource("2_0xm2m")]
+[node name="Desk" parent="." node_paths=PackedStringArray("turn_manager") instance=ExtResource("2_0xm2m")]
+turn_manager = NodePath("../TurnManager")
 
-[node name="AudienceManager" type="Node2D" parent="." node_paths=PackedStringArray("desk", "timer")]
-script = ExtResource("6_7mycd")
+[node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager") instance=ExtResource("6_272bh")]
 desk = NodePath("../Desk")
-timer = NodePath("BidDelayTimer")
+game_manager = NodePath("../GameManager")
 
-[node name="BidDelayTimer" type="Timer" parent="AudienceManager"]
+[node name="TurnManager" parent="." node_paths=PackedStringArray("desk", "game_manager", "audience_manager") instance=ExtResource("7_272bh")]
+tts_sentence_speed = 4.5
+desk = NodePath("../Desk")
+game_manager = NodePath("../GameManager")
+audience_manager = NodePath("../AudienceManager")
