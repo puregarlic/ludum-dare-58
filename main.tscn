@@ -27,8 +27,10 @@ texture = ExtResource("3_272bh")
 [node name="GameManager" type="Node2D" parent="."]
 script = ExtResource("1_ig7tw")
 
-[node name="Desk" parent="." node_paths=PackedStringArray("turn_manager") instance=ExtResource("2_0xm2m")]
+[node name="Desk" parent="." node_paths=PackedStringArray("game_manager", "turn_manager", "audience_manager") instance=ExtResource("2_0xm2m")]
+game_manager = NodePath("../GameManager")
 turn_manager = NodePath("../TurnManager")
+audience_manager = NodePath("../AudienceManager")
 
 [node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager") instance=ExtResource("6_272bh")]
 desk = NodePath("../Desk")

@@ -19,12 +19,17 @@ signal ask_accepted
 @export var think_min_time := 1.0
 @export var think_max_time := 5.0
 
+# Whether or not the audience has submitted a bid, and the next call
+# needs to be higher than the last
+var bid_pending = false
+
 func _ready() -> void:
 	desk.numpad.ask_proposed.connect(_handle_ask_proposed)
 	timer.timeout.connect(_handle_bid_delay_timeout)
 
 func raise_paddle():
 	#need to add in logic to animate paddle being raised
+	bid_pending = true
 	pass
 
 func _handle_bid_delay_timeout():
@@ -35,6 +40,9 @@ func _handle_bid_delay_timeout():
 		timer.stop()
 
 func _handle_ask_proposed():
+	if bid_pending:
+		bid_pending = false
+	
 	if randf() <= think_chance:
 		timer.stop()
 		var ask_duration: float = randf_range(1.0, 5.0)

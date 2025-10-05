@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://bohp0o2smdkwe"]
+[gd_scene load_steps=33 format=3 uid="uid://bohp0o2smdkwe"]
 
 [ext_resource type="Script" uid="uid://c2mrlu8d75ry4" path="res://gavel.gd" id="1_ep8l3"]
 [ext_resource type="Script" uid="uid://d2ophrxm0wtr6" path="res://desk.gd" id="1_yugeg"]
@@ -30,6 +30,8 @@
 [ext_resource type="Texture2D" uid="uid://b5ijw66s6ibkb" path="res://assets/numpad/backspace-depressed.png" id="26_e06cl"]
 [ext_resource type="Texture2D" uid="uid://bwhf5712gd67h" path="res://assets/numpad/ask.png" id="27_unpof"]
 [ext_resource type="Texture2D" uid="uid://cxwxmqnnbyl3s" path="res://assets/numpad/ask-depressed.png" id="28_4l1rv"]
+[ext_resource type="AudioStream" uid="uid://bvto7ghmy8j0o" path="res://assets/gavel/audio/invalid-bet.wav" id="31_v5y5a"]
+[ext_resource type="AudioStream" uid="uid://b7qyt2h17kjea" path="res://assets/gavel/audio/ask-bet.wav" id="32_dnpqj"]
 
 [node name="Desk" type="Control" node_paths=PackedStringArray("numpad")]
 layout_mode = 3
@@ -52,11 +54,15 @@ texture_pressed = ExtResource("26_e06cl")
 
 [node name="GavelAudioPlayer" type="AudioStreamPlayer2D" parent="Gavel"]
 stream = ExtResource("5_ky68s")
+volume_db = 3.0
 
-[node name="Numpad" type="Node2D" parent="." node_paths=PackedStringArray("progress_bar")]
+[node name="Numpad" type="Node2D" parent="." node_paths=PackedStringArray("progress_bar", "reminder_timer", "error_audio_player", "success_audio_player")]
 position = Vector2(640, 570)
 script = ExtResource("2_t5y75")
 progress_bar = NodePath("../ProgressBar")
+reminder_timer = NodePath("ReminderTimer")
+error_audio_player = NodePath("ErrorSoundPlayer")
+success_audio_player = NodePath("SuccessSoundPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="Numpad"]
 texture = ExtResource("5_r8wvv")
@@ -167,6 +173,15 @@ offset_bottom = 109.0
 texture_normal = ExtResource("27_unpof")
 texture_pressed = ExtResource("28_4l1rv")
 button_value = 11
+
+[node name="ReminderTimer" type="Timer" parent="Numpad"]
+wait_time = 7.0
+
+[node name="ErrorSoundPlayer" type="AudioStreamPlayer2D" parent="Numpad"]
+stream = ExtResource("31_v5y5a")
+
+[node name="SuccessSoundPlayer" type="AudioStreamPlayer2D" parent="Numpad"]
+stream = ExtResource("32_dnpqj")
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
 layout_mode = 0
