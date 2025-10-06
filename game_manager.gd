@@ -102,8 +102,10 @@ func destroy_painting():
 	if get_painting_display().damage_deal():
 		cancel_bidding()
 		get_painting_display().move_painting_to_pile(%PaintingPileDiscard)
-		next_painting()
-		turn_manager.speak_sentence("Oh nooooooo! Took too long!\nTry to make it up on the next painting!")
+		if not next_painting():
+			end_auction()
+		else:
+			turn_manager.speak_sentence("Oh nooooooo! Took too long!\nTry to make it up on the next painting!")
 	else:
 		turn_manager.restart_turn()
 		turn_manager.speak_sentence("Oops! Took too long! Quickly, try again!")
