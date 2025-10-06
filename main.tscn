@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dt4nq0nkmjiit"]
+[gd_scene load_steps=19 format=3 uid="uid://dt4nq0nkmjiit"]
 
 [ext_resource type="Script" uid="uid://b5tcsve1oo5ht" path="res://game_manager.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cvqsf1nlfqwpr" path="res://assets/background/background.png" id="1_lquwl"]
@@ -8,6 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://d03ot1f34pyhu" path="res://assets/chairs/chairs_front.png" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://c1acpop6amvcl" path="res://audience_manager.tscn" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://b8key4hjaldui" path="res://turn_manager.tscn" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://d2142cf22t1lv" path="res://assets/buttons/button1.png" id="9_2cqfq"]
+[ext_resource type="Script" uid="uid://bg1vk1o2eq3fg" path="res://bark_buttons.gd" id="9_yaehf"]
+[ext_resource type="Texture2D" uid="uid://ut655l8y8xmi" path="res://assets/buttons/button1pressed.png" id="10_yaehf"]
+[ext_resource type="Texture2D" uid="uid://c0iad21xtnjdd" path="res://assets/buttons/button3.png" id="11_074og"]
+[ext_resource type="Texture2D" uid="uid://dx4dadmb37khl" path="res://assets/buttons/button3pressed.png" id="12_cegan"]
+[ext_resource type="Texture2D" uid="uid://14hw6p3ck5e7" path="res://assets/buttons/button2.png" id="13_82xsv"]
+[ext_resource type="Texture2D" uid="uid://dve6bedyuod2b" path="res://assets/buttons/button2pressed.png" id="14_getpj"]
+[ext_resource type="Texture2D" uid="uid://heqlxtsfl26k" path="res://assets/buttons/button4.png" id="15_ryguw"]
+[ext_resource type="Texture2D" uid="uid://bnjj1gp2jx82x" path="res://assets/buttons/button4pressed.png" id="16_d13ii"]
 
 [sub_resource type="Theme" id="Theme_272bh"]
 default_font = ExtResource("2_5vw27")
@@ -59,12 +68,58 @@ text = "Current Bid: $0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager") instance=ExtResource("6_272bh")]
+[node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager", "bark_buttons") instance=ExtResource("6_272bh")]
 desk = NodePath("../Desk")
 game_manager = NodePath("../GameManager")
+bark_buttons = NodePath("../BarkButtons")
 
 [node name="TurnManager" parent="." node_paths=PackedStringArray("desk", "game_manager", "audience_manager") instance=ExtResource("7_272bh")]
 tts_sentence_speed = 4.5
 desk = NodePath("../Desk")
 game_manager = NodePath("../GameManager")
 audience_manager = NodePath("../AudienceManager")
+
+[node name="BarkButtons" type="Node2D" parent="." node_paths=PackedStringArray("turn_manager")]
+position = Vector2(180, 500)
+script = ExtResource("9_yaehf")
+turn_manager = NodePath("../TurnManager")
+
+[node name="GreatBuy" type="TextureButton" parent="BarkButtons"]
+offset_top = -14.0
+offset_right = 100.0
+offset_bottom = 86.0
+texture_normal = ExtResource("9_2cqfq")
+texture_pressed = ExtResource("10_yaehf")
+texture_hover = ExtResource("10_yaehf")
+
+[node name="InvestmentPiece" type="TextureButton" parent="BarkButtons"]
+offset_left = -98.0
+offset_top = 47.0
+offset_right = 2.0
+offset_bottom = 147.0
+texture_normal = ExtResource("11_074og")
+texture_pressed = ExtResource("12_cegan")
+texture_hover = ExtResource("12_cegan")
+
+[node name="StunningMessage" type="TextureButton" parent="BarkButtons"]
+offset_left = -4.0
+offset_top = 103.0
+offset_right = 96.0
+offset_bottom = 203.0
+texture_normal = ExtResource("13_82xsv")
+texture_pressed = ExtResource("14_getpj")
+texture_hover = ExtResource("14_getpj")
+
+[node name="InnovativeArtist" type="TextureButton" parent="BarkButtons"]
+offset_left = 92.0
+offset_top = 43.0
+offset_right = 192.0
+offset_bottom = 143.0
+texture_normal = ExtResource("15_ryguw")
+texture_pressed = ExtResource("16_d13ii")
+texture_hover = ExtResource("16_d13ii")
+
+[connection signal="button_down" from="BarkButtons/GreatBuy" to="BarkButtons" method="_on_great_buy_button_down"]
+[connection signal="button_down" from="BarkButtons/InvestmentPiece" to="BarkButtons" method="_on_investment_piece_button_down"]
+[connection signal="button_down" from="BarkButtons/StunningMessage" to="BarkButtons" method="_on_stunning_message_button_down"]
+[connection signal="button_down" from="BarkButtons/InnovativeArtist" to="BarkButtons" method="_on_innovative_artist_button_down"]

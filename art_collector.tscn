@@ -1,7 +1,8 @@
-[gd_scene load_steps=47 format=3 uid="uid://dnuvh3k5qxs63"]
+[gd_scene load_steps=48 format=3 uid="uid://dnuvh3k5qxs63"]
 
 [ext_resource type="Script" uid="uid://bbi0th2aq426c" path="res://art_collector.gd" id="1_dsoqt"]
 [ext_resource type="Texture2D" uid="uid://clrqm1hxhq7ru" path="res://assets/character/collector.png" id="1_y6o5m"]
+[ext_resource type="AudioStream" uid="uid://b6wb4yjtofbhn" path="res://assets/character/paddle-final.wav" id="3_erevg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5k0jt"]
 atlas = ExtResource("1_y6o5m")
@@ -346,10 +347,13 @@ animations = [{
 "speed": 24.0
 }]
 
-[node name="ArtCollector" type="Node2D"]
+[node name="ArtCollector" type="Node2D" groups=["ArtCollectors"]]
 script = ExtResource("1_dsoqt")
 
 [node name="ArtCollectorAnimations" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_5k0jt")
 animation = &"Idle"
 autoplay = "Idle"
+
+[node name="NormalPaddleSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_erevg")
