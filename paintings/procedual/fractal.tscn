@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://bx4upo2n66wke"]
 
-[ext_resource type="Shader" uid="uid://b8yiyjkjgvful" path="res://paintings/fractal.gdshader" id="1_4re67"]
-[ext_resource type="Script" uid="uid://bnmc3t0wxeayv" path="res://paintings/fractal.gd" id="2_o3htp"]
+[ext_resource type="Shader" uid="uid://b8yiyjkjgvful" path="res://paintings/procedual/fractal.gdshader" id="1_4re67"]
+[ext_resource type="Script" uid="uid://bnmc3t0wxeayv" path="res://paintings/procedual/fractal.gd" id="2_o3htp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o3htp"]
 resource_local_to_scene = true

@@ -1,5 +1,7 @@
 class_name TurnManager extends Node2D
 
+signal timer_timeout
+
 @export var turn_timer := 7.0
 @export var tts_number_speed = 7.0
 @export var tts_sentence_speed = 5.0
@@ -9,7 +11,6 @@ class_name TurnManager extends Node2D
 @export var desk: Desk
 @export var captions: CaptionLabel
 var timer: Timer
-@export var game_manager: GameManager
 @export var audience_manager: AudienceManager
 
 
@@ -24,9 +25,6 @@ func _ready() -> void:
 	desk.numpad.reminder_timer.timeout.connect(_handle_reminder_timer_timeout)
 	print('voices available: ', _voices.size())
 
-
-func turn_timer_animation():
-	pass
 
 func speak(text: String) -> void:
 	print('tts: ', text)
@@ -46,11 +44,18 @@ func _speak_ask_proposed(amount):
 	else:
 		speak('Can I get a %s?' % [amount])
 
+
 func _handle_ask_accepted():
 	timer.start()
-	turn_timer_animation()
+
 
 func _handle_reminder_timer_timeout() -> void:
-	if game_manager.state == game_manager.bidding_state.ASKING or game_manager.state == game_manager.bidding_state.BID:
-		game_manager.state = game_manager.bidding_state.CLOSED
-		game_manager.destroy_painting()
+	timer_timeout.emit()
+
+
+func end_turn() -> void:
+	timer.stop()
+
+
+func restart_turn() -> void:
+	timer.start()

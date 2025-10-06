@@ -1,15 +1,7 @@
 @tool
 extends ColorRect
 
-
 @export_tool_button('Randomize', 'RandomNumberGenerator') var randomize_action = randomize
-
-
-@export var noise: FastNoiseLite:
-	set(x):
-		if noise: noise.changed.disconnect(_changed_noise)
-		noise = x
-		if noise: noise.changed.connect(_changed_noise)
 
 @export var steps := 12:
 	set(x): material.set_shader_parameter('steps', x)
@@ -29,32 +21,20 @@ extends ColorRect
 		rng_seed = x
 		_regenerate()
 
-
-var _noise_texture := NoiseTexture2D.new():
-	set(x):
-		_noise_texture = x
-		_changed_noise()
-
-
-func _changed_noise() -> void:
-	_noise_texture.noise = noise
-	material.set_shader_parameter('noise', _noise_texture)
-
-
 func _resized() -> void:
-	_noise_texture.width = ceili(size.x)
-	_noise_texture.height = ceili(size.y)
-	_changed_noise()
-
+	var tex: NoiseTexture2D = material.get_shader_parameter('noise')
+	tex.width = ceili(size.x)
+	tex.height = ceili(size.y)
+	material.set_shader_parameter('noise', tex)
 
 func _ready() -> void:
 	_resized()
 	resized.connect(_resized)
 
-
 func _regenerate() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = rng_seed
+	var noise := FastNoiseLite.new()
 	noise.fractal_type = rng.randi_range(0, 3) as FastNoiseLite.FractalType
 	match noise.fractal_type:
 		3: noise.fractal_octaves = 2
@@ -62,6 +42,12 @@ func _regenerate() -> void:
 		_: noise.fractal_octaves = 5
 	noise.frequency = rng.randf_range(0.002, 0.004)
 	noise.seed = rng.seed
+	var tex := NoiseTexture2D.new()
+	tex.generate_mipmaps = false
+	tex.width = ceili(size.x)
+	tex.height = ceili(size.y)
+	tex.noise = noise
+	material.set_shader_parameter('noise', tex)
 	match rng.randi_range(1, 5):
 		1: steps = 2
 		2: steps = 5

@@ -4,58 +4,55 @@ class_name GameManager extends Node2D
 @export var desk: Desk
 @export var turn_manager: TurnManager
 
+enum bidding_state {CLOSED, READY, ASKING, BID}
+
 signal lost
 signal won
 
-var paintings_sold = 0
-@export var paintings_total = 7
+var paintings_sold := 0
+const PAINTINGS_TOTAL := 7
 
-var paintings: Array = Array()
-var current_painting = 0
+var paintings: Array[PaintingInfo] = []
+var current_painting_idx := 0
 
 # tracker variables for bid markers, proposing bids happens between numpad and audience
-var current_bid = 0
-var starting_price = 0
-var final_bid = 0
+var current_bid := 0
+var starting_price := 0
+var final_bid := 0
 @export var current_bid_display: RichTextLabel
 
-var target_sales: int = 0
-var total_sales: int = 0
-@export var sales_magnitude = 100000
-@export var single_painting_magnitude = 1000
-@export var initial_value_reduction: float = 0.6
+var target_sales := 0
+#var total_sales: int = 0
+@export var sales_magnitude := 100000
+@export var single_painting_magnitude := 1000
+@export var initial_value_reduction := 0.6
 
 # state tracker for a given painting's auction
-var bidding_open: bool = false
-enum bidding_state {CLOSED, READY, ASKING, BID}
-var state: int = bidding_state.CLOSED
-signal new_painting_displayed
+var bidding_open := false
+var state := bidding_state.CLOSED
 
 func _ready() -> void:
 	audience_manager.ask_accepted.connect(_handle_ask_accepted)
 	desk.gavel.gavel_hit.connect(_handle_gavel_hit)
 
-	#paintings_total = randi_range(7,10)
-	target_sales = randi_range(2, 5) * sales_magnitude
+	# Associate collectors with their collections
+	var collectors: Array[Node] = get_tree().get_nodes_in_group("ArtCollectors")
+	assert(%PaintingPiles.get_child_count() == collectors.size())
+	for idx in collectors.size(): collectors[idx].painting_pile = %PaintingPiles.get_child(idx)
 
-	var new_painting := 0
-	var new_painting_value: int
 
-	while new_painting < paintings_total:
-		@warning_ignore('integer_division')
-		new_painting_value = target_sales / randi_range(paintings_total - 2, paintings_total + 2)
-		new_painting_value = snappedi(new_painting_value, single_painting_magnitude)
-		print(str(new_painting_value))
-		paintings.append(new_painting_value)
-		new_painting += 1
+	randomize_auction()
+	for idx in PAINTINGS_TOTAL:
+		var pd: PaintingDisplay = %Paintings.get_child(idx)
+		pd.configure_painting(paintings[idx].id)
 
-	print(paintings)
 
-	var intro_msg := "You have %s paintings. Sell them fast for at least $%s or face the consequences!" % [paintings_total, target_sales]
+	next_painting()
+
+	var intro_msg := "You have %s paintings. Sell them fast for at least $%s or face the consequences!" % [PAINTINGS_TOTAL, target_sales]
 	intro_msg += "\nHit the gavel and input the starting price to begin!"
 	turn_manager.speak(intro_msg)
 
-	next_painting(0)
 	#build out the initialization process, which should:
 	# -- generate paintings and assign values
 	# -- start the turn timer/auction timer
@@ -64,56 +61,114 @@ func _ready() -> void:
 
 
 func _handle_gavel_hit():
-	if state == bidding_state.CLOSED:
-		state = bidding_state.READY
-		print(str(state))
-		current_bid_display.set_text("Starting price: $" + str(starting_price))
-	elif state == bidding_state.ASKING:
-		if current_bid != 0:
-			state = bidding_state.CLOSED
-			desk.numpad.reminder_timer.stop()
-			current_bid_display.set_text("Sold for $" + str(current_bid) + "!")
-			sell_painting()
-			print("Congrats on selling your painting for $" + str(current_bid) + "! You have made $" + str(total_sales) + " so far.")
-			current_painting += 1
-			if current_painting <= paintings_total - 1:
-				next_painting((current_painting))
-				print("The next painting is valued at $" + str(starting_price) + " (should be $" + str(paintings[current_painting]) + ")")
-				(print(str(state)))
-			else:
-				end_auction()
+	match state:
+		bidding_state.CLOSED:
+			state = bidding_state.READY
+			current_bid_display.set_text("Starting price: $%s" % [starting_price])
+		bidding_state.ASKING:
+			if current_bid != 0:
+				sell_painting()
+				if next_painting():
+					print("The next painting is valued at $%s (should be $%s)" % [starting_price, paintings[current_painting_idx].value])
+				else:
+					end_auction()
 
 
 func destroy_painting():
-	# Painting destruction animation/particle effect
 	$FailedPainting.play()
-	current_painting += 1
-	turn_manager.speak("Oh nooooooo! Took too long!\nTry to make it up on the next painting!")
-	desk.numpad.reminder_timer.stop()
-	next_painting(current_painting)
+	if get_painting_display().damage_deal():
+		cancel_bidding()
+		get_painting_display().move_painting_to_pile(%PaintingPileDiscard)
+		next_painting()
+		turn_manager.speak("Oh nooooooo! Took too long!\nTry to make it up on the next painting!")
+	else:
+		turn_manager.restart_turn()
+		turn_manager.speak("Oops! Took too long! Quickly, try again!")
+
 
 func sell_painting():
-	total_sales = total_sales + current_bid
+	cancel_bidding()
+	move_painting_to_bidders_pile()
+	paintings[current_painting_idx].sold_for = current_bid
+	current_bid_display.set_text("Sold for $%s!" % [current_bid])
+	turn_manager.speak("Sold for $%s!" % [current_bid])
+	print("Congrats on selling your painting for $%s! You have made $%s so far." % [current_bid, get_total_sales()])
 
-func next_painting(a: int):
-	$NextPainting.play()
-	starting_price = paintings[a]
+
+func move_painting_to_bidders_pile() -> void:
+	get_painting_display().move_painting_to_pile(audience_manager.latest_bidder.painting_pile)
+
+
+func get_painting_display() -> PaintingDisplay:
+	return %Paintings.get_child(current_painting_idx)
+
+
+func next_painting() -> bool:
+	current_painting_idx += 1
+	if current_painting_idx >= PAINTINGS_TOTAL: return false
+	var info := paintings[current_painting_idx]
+	starting_price = info.value
 	current_bid = 0
-	# will need to add animation/image swap
-	new_painting_displayed.emit()
+	$NextPainting.play()
+	get_painting_display().animate_show_painting()
+	return true
+
 
 func _handle_ask_accepted():
 	current_bid_display.set_text("Current bid: $" + str(current_bid))
 
+
 func end_auction():
 	#add in logic for displaying/transitioning to score screen
-	if total_sales >= target_sales:
+	if get_total_sales() >= target_sales:
 		#add context specific score text?
 		turn_manager.speak("Congratulations! The auction house will run another day.")
 	else:
 		#add context specific score text?
 		turn_manager.speak("You have failed. We must find a new auctioneer.")
 
+
+func sum_total_sales(acculator: int, info: PaintingInfo) -> int:
+	return acculator + info.sold_for
+
+
+func get_total_sales() -> int:
+	return paintings.reduce(sum_total_sales, 0)
+
+
+func randomize_auction() -> void:
+	#paintings_total = randi_range(7,10)
+	target_sales = randi_range(2, 5) * sales_magnitude
+	var custom_ids: Array[int] = %PaintingDisplay1.get_n_unique_custom_paintings(3)
+	for idx in PAINTINGS_TOTAL:
+		var info := PaintingInfo.new()
+		info.id = custom_ids.pop_back() if not custom_ids.is_empty() else -absi(randi())
+		@warning_ignore('integer_division')
+		info.value = target_sales / randi_range(PAINTINGS_TOTAL - 2, PAINTINGS_TOTAL + 2)
+		info.value = snappedi(info.value, single_painting_magnitude)
+		paintings.append(info)
+	paintings.shuffle()
+
+
+class PaintingInfo:
+	var id := 0
+	var value := 0
+	var sold_for := 0
+	var is_sold: bool:
+		get(): return sold_for > 0
+
+
 # OTHER THINGS TO ADD:
 # UI elements for score
 # Bark manager
+
+
+func _on_turn_manager_timer_timeout() -> void:
+	destroy_painting()
+
+
+func cancel_bidding() -> void:
+	if not (state == bidding_state.ASKING or state == bidding_state.BID):
+		push_error('bidding state should not be ', state)
+	state = bidding_state.CLOSED
+	desk.numpad.reminder_timer.stop()

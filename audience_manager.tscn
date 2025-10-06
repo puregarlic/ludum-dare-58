@@ -18,7 +18,7 @@ texture = ExtResource("2_rhx06")
 [node name="BidDelayTimer" type="Timer" parent="."]
 one_shot = true
 
-[node name="ArtCollector" parent="." instance=ExtResource("3_rhx06")]
+[node name="ArtCollector1" parent="." instance=ExtResource("3_rhx06")]
 position = Vector2(182, 135)
 
 [node name="ArtCollector2" parent="." instance=ExtResource("3_rhx06")]

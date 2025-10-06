@@ -15,14 +15,15 @@ class_name Painting
 		queue_redraw()
 
 
-@export_range(0, 3) var damage: int:
+@export_range(0, 4) var damage: int:
 	set(x):
-		damage = clampi(x, 0, 3)
+		damage = x
 		queue_redraw()
 
 
 func _draw() -> void:
+	%Fail.visible = damage > 3
 	%Dmg.visible = damage > 0
-	%Dmg.frame = damage - 1 if damage > 0 else 0
+	%Dmg.frame = clampi(damage - 1, 0, 2) if damage > 0 else 0
 	%Noise.rng_seed = painting_id
 	%TextureRect.texture = overwrite_texture

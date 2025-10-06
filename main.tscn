@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dt4nq0nkmjiit"]
+[gd_scene load_steps=27 format=3 uid="uid://dt4nq0nkmjiit"]
 
 [ext_resource type="Script" uid="uid://b5tcsve1oo5ht" path="res://game_manager.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cvqsf1nlfqwpr" path="res://assets/background/background.png" id="1_lquwl"]
@@ -6,12 +6,13 @@
 [ext_resource type="FontFile" uid="uid://cm28kqtqj3a6n" path="res://assets/amiga4ever pro.ttf" id="2_5vw27"]
 [ext_resource type="Texture2D" uid="uid://cpj3xw8js3h3" path="res://assets/chairs/chairs_back.png" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://d03ot1f34pyhu" path="res://assets/chairs/chairs_front.png" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://dpcsom2ps588j" path="res://paintings/layout/painting_pile.tscn" id="4_1u8w0"]
+[ext_resource type="PackedScene" uid="uid://csugksrssibrp" path="res://paintings/layout/painting_display.tscn" id="4_d13ii"]
 [ext_resource type="AudioStream" uid="uid://db67ob7kkhsc0" path="res://assets/game sfx/failed-round.wav" id="5_cegan"]
 [ext_resource type="AudioStream" uid="uid://cicodo74wnevu" path="res://assets/game sfx/next-round.wav" id="6_82xsv"]
 [ext_resource type="PackedScene" uid="uid://c1acpop6amvcl" path="res://audience_manager.tscn" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://b8key4hjaldui" path="res://turn_manager.tscn" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://d2142cf22t1lv" path="res://assets/buttons/button1.png" id="9_2cqfq"]
-[ext_resource type="PackedScene" uid="uid://donkfeu1x888o" path="res://paintings/painting.tscn" id="9_kek77"]
 [ext_resource type="Script" uid="uid://bg1vk1o2eq3fg" path="res://bark_buttons.gd" id="9_yaehf"]
 [ext_resource type="Script" uid="uid://sfhg7pkumnwa" path="res://captions.gd" id="10_ryguw"]
 [ext_resource type="Texture2D" uid="uid://ut655l8y8xmi" path="res://assets/buttons/button1pressed.png" id="10_yaehf"]
@@ -49,9 +50,30 @@ texture = ExtResource("2_7mycd")
 position = Vector2(640, 360)
 texture = ExtResource("3_272bh")
 
-[node name="Painting" parent="." instance=ExtResource("9_kek77")]
-position = Vector2(1075, 130)
-rng_seed = 1262753571
+[node name="Paintings" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="PaintingDisplay7" parent="Paintings" instance=ExtResource("4_d13ii")]
+position = Vector2(1074, 136)
+
+[node name="PaintingDisplay6" parent="Paintings" instance=ExtResource("4_d13ii")]
+position = Vector2(1074, 136)
+
+[node name="PaintingDisplay5" parent="Paintings" instance=ExtResource("4_d13ii")]
+position = Vector2(1074, 136)
+
+[node name="PaintingDisplay4" parent="Paintings" instance=ExtResource("4_d13ii")]
+position = Vector2(1074, 136)
+
+[node name="PaintingDisplay3" parent="Paintings" instance=ExtResource("4_d13ii")]
+position = Vector2(1074, 136)
+
+[node name="PaintingDisplay2" parent="Paintings" instance=ExtResource("4_d13ii")]
+position = Vector2(1074, 136)
+
+[node name="PaintingDisplay1" parent="Paintings" instance=ExtResource("4_d13ii")]
+unique_name_in_owner = true
+position = Vector2(1074, 136)
 
 [node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "current_bid_display")]
 unique_name_in_owner = true
@@ -108,11 +130,10 @@ desk = NodePath("../Desk")
 game_manager = NodePath("../GameManager")
 bark_buttons = NodePath("../BarkButtons")
 
-[node name="TurnManager" parent="." node_paths=PackedStringArray("desk", "captions", "game_manager", "audience_manager") instance=ExtResource("7_272bh")]
+[node name="TurnManager" parent="." node_paths=PackedStringArray("desk", "captions", "audience_manager") instance=ExtResource("7_272bh")]
 tts_sentence_speed = 4.5
 desk = NodePath("../Desk")
 captions = NodePath("../UI/Captions")
-game_manager = NodePath("../GameManager")
 audience_manager = NodePath("../AudienceManager")
 
 [node name="BarkButtons" type="Node2D" parent="." node_paths=PackedStringArray("turn_manager")]
@@ -163,6 +184,44 @@ stream = ExtResource("22_ryguw")
 volume_db = -14.0
 autoplay = true
 
+[node name="PaintingPileDiscard" parent="." instance=ExtResource("4_1u8w0")]
+unique_name_in_owner = true
+offset_left = 1159.0
+offset_top = 377.0
+offset_right = 1260.0
+offset_bottom = 442.1613
+size_flags_horizontal = 3
+
+[node name="PaintingPiles" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 142.0
+offset_top = 242.0
+offset_right = 759.0
+offset_bottom = 310.0
+theme_override_constants/separation = 24
+metadata/_edit_group_ = true
+
+[node name="PaintingPile1" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile2" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile3" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile4" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile5" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="timer_timeout" from="TurnManager" to="GameManager" method="_on_turn_manager_timer_timeout"]
 [connection signal="button_down" from="BarkButtons/GreatBuy" to="BarkButtons" method="_on_great_buy_button_down"]
 [connection signal="button_down" from="BarkButtons/InvestmentPiece" to="BarkButtons" method="_on_investment_piece_button_down"]
 [connection signal="button_down" from="BarkButtons/StunningMessage" to="BarkButtons" method="_on_stunning_message_button_down"]
