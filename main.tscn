@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://dt4nq0nkmjiit"]
+[gd_scene load_steps=26 format=3 uid="uid://dt4nq0nkmjiit"]
 
 [ext_resource type="Script" uid="uid://b5tcsve1oo5ht" path="res://game_manager.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cvqsf1nlfqwpr" path="res://assets/background/background.png" id="1_lquwl"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://d2142cf22t1lv" path="res://assets/buttons/button1.png" id="9_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://donkfeu1x888o" path="res://paintings/painting.tscn" id="9_kek77"]
 [ext_resource type="Script" uid="uid://bg1vk1o2eq3fg" path="res://bark_buttons.gd" id="9_yaehf"]
+[ext_resource type="Script" uid="uid://sfhg7pkumnwa" path="res://captions.gd" id="10_ryguw"]
 [ext_resource type="Texture2D" uid="uid://ut655l8y8xmi" path="res://assets/buttons/button1pressed.png" id="10_yaehf"]
 [ext_resource type="Texture2D" uid="uid://c0iad21xtnjdd" path="res://assets/buttons/button3.png" id="11_074og"]
 [ext_resource type="Texture2D" uid="uid://dx4dadmb37khl" path="res://assets/buttons/button3pressed.png" id="12_cegan"]
@@ -26,6 +27,11 @@
 [sub_resource type="Theme" id="Theme_272bh"]
 default_font = ExtResource("2_5vw27")
 default_font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_ryguw"]
+font = ExtResource("2_5vw27")
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.416)
 
 [node name="Main" type="Node"]
 
@@ -45,6 +51,7 @@ texture = ExtResource("3_272bh")
 
 [node name="Painting" parent="." instance=ExtResource("9_kek77")]
 position = Vector2(1075, 130)
+rng_seed = 1262753571
 
 [node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "current_bid_display")]
 unique_name_in_owner = true
@@ -85,14 +92,26 @@ text = "Current Bid: $0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Captions" type="Label" parent="UI"]
+layout_mode = 0
+offset_top = 352.0
+offset_right = 1280.0
+offset_bottom = 392.0
+text = "PLACEHOLDER"
+label_settings = SubResource("LabelSettings_ryguw")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_ryguw")
+
 [node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager", "bark_buttons") instance=ExtResource("6_272bh")]
 desk = NodePath("../Desk")
 game_manager = NodePath("../GameManager")
 bark_buttons = NodePath("../BarkButtons")
 
-[node name="TurnManager" parent="." node_paths=PackedStringArray("desk", "game_manager", "audience_manager") instance=ExtResource("7_272bh")]
+[node name="TurnManager" parent="." node_paths=PackedStringArray("desk", "captions", "game_manager", "audience_manager") instance=ExtResource("7_272bh")]
 tts_sentence_speed = 4.5
 desk = NodePath("../Desk")
+captions = NodePath("../UI/Captions")
 game_manager = NodePath("../GameManager")
 audience_manager = NodePath("../AudienceManager")
 

@@ -25,6 +25,7 @@ extends ColorRect
 
 @export var rng_seed := 0:
 	set(x):
+		if rng_seed == x: return
 		rng_seed = x
 		_regenerate()
 

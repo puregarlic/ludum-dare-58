@@ -36,24 +36,24 @@ func _ready() -> void:
 	desk.gavel.gavel_hit.connect(_handle_gavel_hit)
 
 	#paintings_total = randi_range(7,10)
-	target_sales = randi_range(2,5) * sales_magnitude
+	target_sales = randi_range(2, 5) * sales_magnitude
 
-	var new_painting = 0
+	var new_painting := 0
 	var new_painting_value: int
 
 	while new_painting < paintings_total:
-		new_painting_value = (target_sales/randf_range(paintings_total - 2, paintings_total + 2))
+		@warning_ignore('integer_division')
+		new_painting_value = target_sales / randi_range(paintings_total - 2, paintings_total + 2)
 		new_painting_value = snappedi(new_painting_value, single_painting_magnitude)
 		print(str(new_painting_value))
 		paintings.append(new_painting_value)
 		new_painting += 1
 
 	print(paintings)
-	print("You have " + str(paintings_total) + " paintings. Sell them for at least $" + str(target_sales) + " or face the consequences!")
-	print("Hit the gavel and input the starting price to begin!")
 
-	DisplayServer.tts_speak("You have " + str(paintings_total) + " paintings. Sell them fast for at least $" + str(target_sales) + " or face the consequences!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
-	DisplayServer.tts_speak("Hit the gavel and input the starting price to begin!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+	var intro_msg := "You have %s paintings. Sell them fast for at least $%s or face the consequences!" % [paintings_total, target_sales]
+	intro_msg += "\nHit the gavel and input the starting price to begin!"
+	turn_manager.speak(intro_msg)
 
 	next_painting(0)
 	#build out the initialization process, which should:
@@ -61,8 +61,6 @@ func _ready() -> void:
 	# -- start the turn timer/auction timer
 	# ---- also add an auction timer
 	# -- have tts announcement of starting bid and start of auction
-
-
 
 
 func _handle_gavel_hit():
@@ -85,15 +83,12 @@ func _handle_gavel_hit():
 			else:
 				end_auction()
 
-	else:
-		pass
 
 func destroy_painting():
 	# Painting destruction animation/particle effect
 	$FailedPainting.play()
 	current_painting += 1
-	DisplayServer.tts_speak("Oh nooooooo! Took too long!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
-	DisplayServer.tts_speak("Try to make it up on the next painting!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+	turn_manager.speak("Oh nooooooo! Took too long!\nTry to make it up on the next painting!")
 	desk.numpad.reminder_timer.stop()
 	next_painting(current_painting)
 
@@ -104,7 +99,6 @@ func next_painting(a: int):
 	$NextPainting.play()
 	starting_price = paintings[a]
 	current_bid = 0
-
 	# will need to add animation/image swap
 	new_painting_displayed.emit()
 
@@ -115,10 +109,10 @@ func end_auction():
 	#add in logic for displaying/transitioning to score screen
 	if total_sales >= target_sales:
 		#add context specific score text?
-		DisplayServer.tts_speak("Congratulations! The auction house will run another day.", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+		turn_manager.speak("Congratulations! The auction house will run another day.")
 	else:
 		#add context specific score text?
-		DisplayServer.tts_speak("You have failed. We must find a new auctioneer.", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+		turn_manager.speak("You have failed. We must find a new auctioneer.")
 
 # OTHER THINGS TO ADD:
 # UI elements for score

@@ -6,16 +6,16 @@ signal auctioneer_bark
 
 func _on_great_buy_button_down() -> void:
 	auctioneer_bark.emit()
-	DisplayServer.tts_speak("Great buy!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch, bark_speed)
+	turn_manager.speak("Great buy!")
 
 func _on_investment_piece_button_down() -> void:
 	auctioneer_bark.emit()
-	DisplayServer.tts_speak("Investment piece!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch, bark_speed)
+	turn_manager.speak("Investment piece!")
 
 func _on_stunning_message_button_down() -> void:
 	auctioneer_bark.emit()
-	DisplayServer.tts_speak("Stunning message!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch, bark_speed)
+	turn_manager.speak("Stunning message!")
 
 func _on_innovative_artist_button_down() -> void:
 	auctioneer_bark.emit()
-	DisplayServer.tts_speak("Innovative artist!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch, bark_speed)
+	turn_manager.speak("Innovative artist!")
