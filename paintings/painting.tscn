@@ -1,15 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://donkfeu1x888o"]
+[gd_scene load_steps=7 format=3 uid="uid://donkfeu1x888o"]
 
 [ext_resource type="Texture2D" uid="uid://b142kv367vbw7" path="res://paintings/frame.png" id="1_6chac"]
 [ext_resource type="Script" uid="uid://tqu2ms43fhis" path="res://paintings/painting.gd" id="1_465no"]
-[ext_resource type="PackedScene" uid="uid://bjpharjtpysre" path="res://paintings/noise.tscn" id="2_oqt1c"]
+[ext_resource type="PackedScene" uid="uid://bjpharjtpysre" path="res://paintings/procedual/noise.tscn" id="2_oqt1c"]
+[ext_resource type="Texture2D" uid="uid://d02jhn3d0pwir" path="res://paintings/dmg.png" id="4_t4wwa"]
+[ext_resource type="FontFile" uid="uid://cm28kqtqj3a6n" path="res://assets/amiga4ever pro.ttf" id="5_l5l5f"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_465no"]
-resource_local_to_scene = true
-seed = 1262753571
-frequency = 0.0024024888
-offset = Vector3(1460.7504, 943.2602, 0)
-fractal_type = 0
+[sub_resource type="LabelSettings" id="LabelSettings_1sxlm"]
+font = ExtResource("5_l5l5f")
+font_size = 64
+font_color = Color(1, 0, 0, 1)
 
 [node name="Painting" type="Node2D"]
 texture_filter = 1
@@ -18,22 +18,35 @@ script = ExtResource("1_465no")
 [node name="Frame" type="Sprite2D" parent="."]
 texture = ExtResource("1_6chac")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
 offset_left = -146.0
 offset_top = -91.0
 offset_right = 146.0
 offset_bottom = 91.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 stretch = true
 stretch_shrink = 4
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="Control/SubViewportContainer"]
+transparent_bg = true
 handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+snap_2d_vertices_to_pixel = true
 size = Vector2i(73, 45)
-size_2d_override = Vector2i(480, 360)
+size_2d_override = Vector2i(310, 200)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
-[node name="Noise" parent="SubViewportContainer/SubViewport" instance=ExtResource("2_oqt1c")]
+[node name="Noise" parent="Control/SubViewportContainer/SubViewport" instance=ExtResource("2_oqt1c")]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,8 +55,44 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
-noise = SubResource("FastNoiseLite_465no")
-steps = 5
-gradient_start = Color(0.31606108, 0.20250309, 0.17190823, 1)
-gradient_end = Color(0.48729545, 0.5426228, 0.2567169, 1)
-rng_seed = 1262753571
+steps = 24
+gradient_start = Color(0.605822, 0.410077, 0.7508662, 1)
+gradient_end = Color(0.1471889, 0.25502726, 0.39230567, 1)
+rng_seed = 0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="Dmg" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("4_t4wwa")
+hframes = 3
+
+[node name="Fail" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.99998
+offset_top = -29.0
+offset_right = 124.000015
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.25212684
+text = "NOT
+SOLD"
+label_settings = SubResource("LabelSettings_1sxlm")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -26,6 +26,7 @@ var currently_animated_collector = null
 @export var think_max_time := 5.0
 
 var current_ask: int
+var latest_bidder: ArtCollector
 
 func _ready() -> void:
 	desk.numpad.ask_proposed.connect(_handle_ask_proposed)
@@ -41,15 +42,16 @@ func raise_paddle():
 	game_manager.current_bid = desk.numpad.proposed_ask
 	var collectors: Array[Node] = get_tree().get_nodes_in_group("ArtCollectors")
 	collectors.shuffle()
-	
+
 	try_clear_currently_animated_collector()
-	currently_animated_collector = collectors[0]	
-	
+	currently_animated_collector = collectors[0]
+
+	latest_bidder = collectors[0]
 	if bark_critical:
-		collectors[0].critical_paddle()
+		latest_bidder.critical_paddle()
 		print("play crit paddle")
 	else:
-		collectors[0].normal_paddle()
+		latest_bidder.normal_paddle()
 		print("play norm paddle")
 	bark_critical = false
 	ask_accepted.emit()
@@ -58,7 +60,7 @@ func try_clear_currently_animated_collector():
 	if currently_animated_collector:
 		currently_animated_collector.idle()
 		currently_animated_collector = null
-	
+
 func _handle_auctioneer_bark():
 	if timer.time_left >= think_min_time:
 		bark_critical = true

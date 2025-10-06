@@ -17,7 +17,8 @@ var turn_manager: TurnManager
 func _ready() -> void:
 	progress_bar.max_value = reminder_timer.wait_time
 
-func _process(delta: float) -> void:
+
+func _process(_delta: float) -> void:
 	progress_bar.value = reminder_timer.time_left
 
 # number entry function called by numbered button children
@@ -31,9 +32,9 @@ func keypad_backspace():
 func keypad_submit():
 	var keypad_output: String = "".join(numpad_buffer)
 	proposed_ask = int(keypad_output) * 1000
-	
+
 	if proposed_ask == 0: return
-	
+
 	match game_manager.state:
 		game_manager.bidding_state.READY:
 			if proposed_ask == game_manager.starting_price:
@@ -63,7 +64,7 @@ func keypad_submit():
 				error_audio_player.play()
 		_:
 			error_audio_player.play()
-	
+
 	# need to avoid starting the reminder timer before
 	# the auction starts
 	numpad_buffer.clear()
