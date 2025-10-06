@@ -60,5 +60,7 @@ func keypad_submit():
 		_:
 			error_audio_player.play()
 	
+	# need to avoid starting the reminder timer before
+	# the auction starts
 	reminder_timer.start(-1)
 	numpad_buffer.clear()

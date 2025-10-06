@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cicodo74wnevu"
+path="res://.godot/imported/next-round.wav-624bc347adba86ecf8954a591facf09b.sample"
+
+[deps]
+
+source_file="res://assets/game sfx/next-round.wav"
+dest_files=["res://.godot/imported/next-round.wav-624bc347adba86ecf8954a591facf09b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
