@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bnb1i0y0fls7b"]
+[gd_scene load_steps=4 format=3 uid="uid://bnb1i0y0fls7b"]
 
 [ext_resource type="PackedScene" uid="uid://q1x5v4q6uxsj" path="res://main_menu.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://btq5lp33qphwg" path="res://world.gd" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://6a4hl2twv0lj" path="res://cursor_manager.tscn" id="2_tlwt5"]
 
 [node name="World" type="Control"]
 layout_mode = 3
@@ -11,6 +12,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fj7yv")
+
+[node name="CursorManager" parent="." instance=ExtResource("2_tlwt5")]
 
 [node name="MainMenu" parent="." instance=ExtResource("1_f3sb7")]
 layout_mode = 1

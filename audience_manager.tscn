@@ -12,6 +12,7 @@ timer = NodePath("BidDelayTimer")
 [node name="Chairs" type="Node2D" parent="."]
 
 [node name="ChairsBack" type="Sprite2D" parent="Chairs"]
+texture_filter = 1
 position = Vector2(640, 360)
 texture = ExtResource("2_rhx06")
 
@@ -19,15 +20,25 @@ texture = ExtResource("2_rhx06")
 one_shot = true
 
 [node name="ArtCollector" parent="." instance=ExtResource("3_rhx06")]
-position = Vector2(182, 135)
+position = Vector2(182, 134)
 
 [node name="ArtCollector2" parent="." instance=ExtResource("3_rhx06")]
-position = Vector2(415, 135)
+position = Vector2(408, 136)
 
 [node name="ArtCollector3" parent="." instance=ExtResource("3_rhx06")]
-position = Vector2(668, 135)
+position = Vector2(580, 135)
+
+[node name="ArtCollector8" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(740, 134)
+
+[node name="ArtCollector6" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(490, 132)
+
+[node name="ArtCollector11" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(343, 135)
 
 [node name="ChairsFront" type="Sprite2D" parent="."]
+texture_filter = 1
 position = Vector2(640, 360)
 texture = ExtResource("4_mrkjv")
 
@@ -35,4 +46,13 @@ texture = ExtResource("4_mrkjv")
 position = Vector2(252, 157)
 
 [node name="ArtCollector5" parent="." instance=ExtResource("3_rhx06")]
-position = Vector2(589, 157)
+position = Vector2(589, 158)
+
+[node name="ArtCollector9" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(669, 158)
+
+[node name="ArtCollector10" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(328, 158)
+
+[node name="ArtCollector7" parent="." instance=ExtResource("3_rhx06")]
+position = Vector2(420, 158)

@@ -16,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_glbon")
 
 [node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
 position = Vector2(640, 360)
 texture = ExtResource("1_06t4h")
 
@@ -51,5 +52,5 @@ texture = ExtResource("3_glbon")
 [node name="MenuMusic" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("4_jix8l")
-volume_db = -14.0
+volume_db = -7.697
 autoplay = true

@@ -352,6 +352,7 @@ animations = [{
 script = ExtResource("1_dsoqt")
 
 [node name="ArtCollectorAnimations" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_5k0jt")
 animation = &"Idle"
 autoplay = "Idle"

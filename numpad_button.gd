@@ -14,10 +14,14 @@ func _ready() -> void:
 
 func _on_button_down() -> void:
 	audio_player.play()
-	
+	mouse_default_cursor_shape = Control.CURSOR_DRAG
+
 	if button_value <= 9:
 		parent.keypad_entry(button_value)
 	elif button_value == 10:
 		parent.keypad_backspace()
 	else:
 		parent.keypad_submit()
+
+func _on_button_release() -> void:
+	mouse_default_cursor_shape = Control.CURSOR_ARROW

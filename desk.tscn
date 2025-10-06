@@ -172,6 +172,7 @@ stream = ExtResource("5_ky68s")
 volume_db = 3.0
 
 [node name="GavelAnimations" type="AnimatedSprite2D" parent="Gavel"]
+texture_filter = 1
 position = Vector2(240, 210)
 sprite_frames = SubResource("SpriteFrames_g470s")
 animation = &"Press"
@@ -186,6 +187,7 @@ error_audio_player = NodePath("ErrorSoundPlayer")
 success_audio_player = NodePath("SuccessSoundPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="Numpad"]
+texture_filter = 1
 texture = ExtResource("5_r8wvv")
 
 [node name="0" parent="Numpad" instance=ExtResource("3_se7ci")]
@@ -316,5 +318,6 @@ theme_type_variation = &"Red"
 show_percentage = false
 
 [connection signal="button_down" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_button_down"]
+[connection signal="button_up" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_button_release"]
 [connection signal="mouse_entered" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_mouse_exited"]
