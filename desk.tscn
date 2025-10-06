@@ -52,7 +52,7 @@
 [ext_resource type="Texture2D" uid="uid://bwhf5712gd67h" path="res://assets/numpad/ask.png" id="27_unpof"]
 [ext_resource type="Texture2D" uid="uid://cxwxmqnnbyl3s" path="res://assets/numpad/ask-depressed.png" id="28_4l1rv"]
 [ext_resource type="AudioStream" uid="uid://bvto7ghmy8j0o" path="res://assets/gavel/audio/invalid-bet.wav" id="31_v5y5a"]
-[ext_resource type="AudioStream" uid="uid://b7qyt2h17kjea" path="res://assets/gavel/audio/ask-bet.wav" id="32_dnpqj"]
+[ext_resource type="AudioStream" uid="uid://bq5yl788b424g" path="res://assets/numpad/ask-bet-final.wav" id="53_mq8ri"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g470s"]
 animations = [{
@@ -303,7 +303,7 @@ one_shot = true
 stream = ExtResource("31_v5y5a")
 
 [node name="SuccessSoundPlayer" type="AudioStreamPlayer2D" parent="Numpad"]
-stream = ExtResource("32_dnpqj")
+stream = ExtResource("53_mq8ri")
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
 layout_mode = 0

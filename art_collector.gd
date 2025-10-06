@@ -7,9 +7,10 @@ func _ready() -> void:
 func normal_paddle():
 	$ArtCollectorAnimations.play("NormalPaddle")
 	$NormalPaddleSound.play()
+	$PaddleSuccess.play()
 	await $ArtCollectorAnimations.animation_finished
 	$ArtCollectorAnimations.play("Idle")
-	
+
 
 func critical_paddle():
 	$ArtCollectorAnimations.play("CriticalPaddle")

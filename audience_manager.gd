@@ -1,6 +1,6 @@
 class_name AudienceManager extends Node2D
 
-@export var desk: Desk 
+@export var desk: Desk
 @export var timer: Timer
 @export var game_manager: GameManager
 @export var bark_buttons: BarkButtons
@@ -46,7 +46,7 @@ func raise_paddle():
 		print("play norm paddle")
 	bark_critical = false
 	ask_accepted.emit()
-	
+
 
 func _handle_auctioneer_bark():
 	if timer.time_left >= think_min_time:
@@ -57,13 +57,13 @@ func _handle_auctioneer_bark():
 
 func _handle_bid_delay_timeout():
 	if game_manager.state == game_manager.bidding_state.ASKING:
-		if randf_range(1.2, 5.3) >= bid_threshold: 
+		if randf_range(1.2, 5.3) >= bid_threshold:
 			raise_paddle()
 			timer.stop()
 
 func _handle_ask_proposed(amount):
 	current_ask = amount
-	
+
 	if randf() <= think_chance:
 		timer.stop()
 		var ask_duration: float = randf_range(min_audience_think_time, max_audience_think_time)
