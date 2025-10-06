@@ -16,7 +16,6 @@ var turn_manager: TurnManager
 
 func _ready() -> void:
 	progress_bar.max_value = reminder_timer.wait_time
-	
 
 func _process(delta: float) -> void:
 	progress_bar.value = reminder_timer.time_left

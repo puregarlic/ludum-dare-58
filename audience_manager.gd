@@ -7,6 +7,7 @@ class_name AudienceManager extends Node2D
 
 signal ask_accepted
 var bark_critical := false
+var currently_animated_collector = null
 
 #ideally variable for influencing how much the audience responds to barks
 @export var audience_susceptibility := 0.4:
@@ -30,6 +31,8 @@ func _ready() -> void:
 	desk.numpad.ask_proposed.connect(_handle_ask_proposed)
 	timer.timeout.connect(_handle_bid_delay_timeout)
 	bark_buttons.auctioneer_bark.connect(_handle_auctioneer_bark)
+	desk.numpad.reminder_timer.timeout.connect(try_clear_currently_animated_collector)
+	desk.gavel.gavel_hit.connect(try_clear_currently_animated_collector)
 
 func raise_paddle():
 	#need to add in logic to animate paddle being raised
@@ -38,6 +41,10 @@ func raise_paddle():
 	game_manager.current_bid = desk.numpad.proposed_ask
 	var collectors: Array[Node] = get_tree().get_nodes_in_group("ArtCollectors")
 	collectors.shuffle()
+	
+	try_clear_currently_animated_collector()
+	currently_animated_collector = collectors[0]	
+	
 	if bark_critical:
 		collectors[0].critical_paddle()
 		print("play crit paddle")
@@ -47,7 +54,11 @@ func raise_paddle():
 	bark_critical = false
 	ask_accepted.emit()
 
-
+func try_clear_currently_animated_collector():
+	if currently_animated_collector:
+		currently_animated_collector.idle()
+		currently_animated_collector = null
+	
 func _handle_auctioneer_bark():
 	if timer.time_left >= think_min_time:
 		bark_critical = true

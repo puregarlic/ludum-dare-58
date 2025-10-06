@@ -346,6 +346,56 @@ animations = [{
 "loop": false,
 "name": &"NormalPaddle",
 "speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vp5vb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4o6uv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pabkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2a8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypxfg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cx6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrdlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unhb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcdte")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2xbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6btbk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbt5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pabkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2a8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2a8s")
+}],
+"loop": true,
+"name": &"Shiny",
+"speed": 5.0
 }]
 
 [node name="ArtCollector" type="Node2D" groups=["ArtCollectors"]]
@@ -354,7 +404,7 @@ script = ExtResource("1_dsoqt")
 [node name="ArtCollectorAnimations" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_5k0jt")
-animation = &"Idle"
+animation = &"CriticalPaddle"
 autoplay = "Idle"
 
 [node name="NormalPaddleSound" type="AudioStreamPlayer" parent="."]
