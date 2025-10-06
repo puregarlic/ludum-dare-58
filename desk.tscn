@@ -191,6 +191,8 @@ progress_bar = NodePath("../ProgressBar")
 reminder_timer = NodePath("ReminderTimer")
 error_audio_player = NodePath("ErrorSoundPlayer")
 success_audio_player = NodePath("SuccessSoundPlayer")
+base_timer_duration = 10.0
+timer_reduction_step = 0.4
 
 [node name="Sprite2D" type="Sprite2D" parent="Numpad"]
 texture_filter = 1

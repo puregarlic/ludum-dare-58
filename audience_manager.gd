@@ -27,6 +27,8 @@ var currently_animated_collector = null
 var current_ask: int
 var latest_bidder: ArtCollector
 
+var acceptable_raise = 0
+
 func _ready() -> void:
 	desk.numpad.ask_proposed.connect(_handle_ask_proposed)
 	timer.timeout.connect(_handle_bid_delay_timeout)
@@ -35,7 +37,6 @@ func _ready() -> void:
 	desk.gavel.gavel_hit.connect(try_clear_currently_animated_collector)
 
 func raise_paddle():
-	#need to add in logic to animate paddle being raised
 	game_manager.state = game_manager.bidding_state.BID
 	print("Audience accepts the bid at $" + str(current_ask))
 	game_manager.current_bid = desk.numpad.proposed_ask
@@ -65,7 +66,9 @@ func _handle_auctioneer_bark():
 		bark_critical = true
 		timer.stop()
 		timer.timeout.emit()
-	pass
+	else:
+		acceptable_raise += randi_range(100, 1000)
+	
 
 func _handle_bid_delay_timeout():
 	if game_manager.state == game_manager.bidding_state.ASKING:
@@ -75,9 +78,17 @@ func _handle_bid_delay_timeout():
 
 func _handle_ask_proposed(amount):
 	current_ask = amount
+	
+	if acceptable_raise == 0:
+		acceptable_raise = randf_range(0.1, 0.2) * current_ask
 
-	if randf() <= think_chance:
-		timer.stop()
-		var ask_duration: float = randf_range(min_audience_think_time, max_audience_think_time)
-		timer.wait_time = ask_duration
-		timer.start()
+	if game_manager.current_bid == 0:
+		if randf() < think_chance: _start_bid_timer()
+	elif current_ask - game_manager.current_bid <= acceptable_raise:
+		_start_bid_timer()
+		
+func _start_bid_timer():
+	timer.stop()
+	var ask_duration: float = randf_range(min_audience_think_time, max_audience_think_time)
+	timer.wait_time = ask_duration
+	timer.start()
