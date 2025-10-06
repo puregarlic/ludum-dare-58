@@ -66,13 +66,12 @@ position = Vector2(1074, 162)
 unique_name_in_owner = true
 position = Vector2(1075, 162)
 
-[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "current_bid_display", "quota_label", "starting_price_label", "going_price_label")]
+[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "quota_label", "starting_price_label", "going_price_label")]
 unique_name_in_owner = true
 script = ExtResource("1_ig7tw")
 audience_manager = NodePath("../AudienceManager")
 desk = NodePath("../Desk")
 turn_manager = NodePath("../TurnManager")
-current_bid_display = NodePath("../UI/RichTextLabel")
 quota_label = NodePath("../UI/Quota")
 starting_price_label = NodePath("../UI/StartingPrice")
 going_price_label = NodePath("../UI/GoingPrice")
@@ -98,6 +97,7 @@ layout_mode = 3
 anchors_preset = 0
 
 [node name="RichTextLabel" type="RichTextLabel" parent="UI"]
+visible = false
 layout_mode = 0
 offset_left = 480.0
 offset_top = 434.0
@@ -129,7 +129,6 @@ text = "Quota: 500k  Progress: 50%"
 label_settings = SubResource("LabelSettings_ryguw")
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("10_ryguw")
 
 [node name="StartingPrice" type="Label" parent="UI"]
 layout_mode = 0
@@ -141,7 +140,6 @@ text = "Starting Price: 25k"
 label_settings = SubResource("LabelSettings_ryguw")
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("10_ryguw")
 
 [node name="GoingPrice" type="Label" parent="UI"]
 layout_mode = 0
@@ -153,7 +151,6 @@ text = "Asking: 50k"
 label_settings = SubResource("LabelSettings_ryguw")
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("10_ryguw")
 
 [node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager") instance=ExtResource("6_272bh")]
 desk = NodePath("../Desk")
