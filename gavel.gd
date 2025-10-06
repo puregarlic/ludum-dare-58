@@ -32,13 +32,14 @@ func _on_texture_button_button_down() -> void:
 	audio_player.play()
 	gavel_hit.emit()
 	$GavelAnimations.play("Press")
-	
+
 func _on_texture_button_mouse_entered() -> void:
 	$GavelAnimations.play("Hover")
 
 func _on_texture_button_mouse_exited() -> void:
 	#if $TextureButton.pressed:
 		$GavelAnimations.play("Unhover")
+		await $GavelAnimations.animation_finished
 		$GavelAnimations.play("Idle")
 	#else:
 		#$GavelAnimations.play("Hover", -1.0)
