@@ -43,4 +43,3 @@ func _handle_reminder_timer_timeout() -> void:
 	if game_manager.state == game_manager.bidding_state.ASKING or game_manager.state == game_manager.bidding_state.BID:
 		game_manager.state = game_manager.bidding_state.CLOSED
 		game_manager.destroy_painting()
-		

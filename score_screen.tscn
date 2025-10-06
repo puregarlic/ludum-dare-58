@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cp71ivjeuuaaf" path="res://score_screen.gd" id="1_cyy7t"]
 [ext_resource type="Texture2D" uid="uid://cabsfveh1oc6i" path="res://assets/menus/final score/morshu-happy-large.png" id="1_juxjb"]
 [ext_resource type="Texture2D" uid="uid://d24dlalqmr6r0" path="res://assets/menus/final score/morshu-anger-large.png" id="2_3r2db"]
-[ext_resource type="Script" path="res://hotline_miami.gd" id="4_joumd"]
+[ext_resource type="Script" uid="uid://bmn6cds78753q" path="res://hotline_miami.gd" id="4_joumd"]
 
 [node name="ScoreScreen" type="Node2D"]
 script = ExtResource("1_cyy7t")
@@ -35,7 +35,7 @@ offset_right = 545.0
 offset_bottom = 175.0
 grow_vertical = 2
 theme = ExtResource("1_3r2db")
-text = "placeholder"
+text = "Press any key to restart"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -56,3 +56,8 @@ texture = ExtResource("2_3r2db")
 
 [node name="WinLossAudioPlayer" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+autostart = true

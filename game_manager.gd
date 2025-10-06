@@ -95,7 +95,12 @@ func destroy_painting():
 	DisplayServer.tts_speak("Oh nooooooo! Took too long!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
 	DisplayServer.tts_speak("Try to make it up on the next painting!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
 	desk.numpad.reminder_timer.stop()
-	next_painting(current_painting)
+	if current_painting <= paintings_total - 1:
+		next_painting((current_painting))
+		print("The next painting is valued at $" + str(starting_price) + " (should be $" + str(paintings[current_painting]) + ")")
+		(print(str(state)))
+	else:
+		end_auction()
 
 func sell_painting():
 	total_sales = total_sales + current_bid
@@ -116,9 +121,11 @@ func end_auction():
 	if total_sales >= target_sales:
 		#add context specific score text?
 		DisplayServer.tts_speak("Congratulations! The auction house will run another day.", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+		emit_signal("won")
 	else:
 		#add context specific score text?
 		DisplayServer.tts_speak("You have failed. We must find a new auctioneer.", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
+		emit_signal("lost")
 
 # OTHER THINGS TO ADD:
 # UI elements for score

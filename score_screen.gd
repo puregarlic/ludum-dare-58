@@ -3,9 +3,12 @@ extends Node2D
 signal restart_game
 
 var input_received = false
+var timer_elapsed = false
 
 func _ready() -> void:
 	win()
+	await $Timer.timeout
+	timer_elapsed = true
 
 func win():
 	$MorshoReactManager/MorshoHappy.visible = true
@@ -20,9 +23,10 @@ func lose():
 	%WinLossAudioPlayer.play()
 
 func _input(event):
-	if input_received:
-		return
+	if timer_elapsed == true:
+		if input_received:
+			return
 
-	if event is InputEventKey or event is InputEventMouseButton:
-		input_received = true
-		emit_signal("restart_game")
+		if event is InputEventKey or event is InputEventMouseButton:
+			input_received = true
+			emit_signal("restart_game")
