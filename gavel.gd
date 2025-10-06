@@ -32,6 +32,8 @@ func _on_texture_button_button_down() -> void:
 	$TextureButton.mouse_default_cursor_shape = Control.CURSOR_DRAG
 	audio_player.play()
 	gavel_hit.emit()
+	if $GavelAnimations.animation == "Press":
+		$GavelAnimations.frame = 0
 	$GavelAnimations.play("Press")
 
 func _on_texture_button_mouse_entered() -> void:
