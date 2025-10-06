@@ -51,7 +51,7 @@ func _ready() -> void:
 
 	var intro_msg := "You have %s paintings. Sell them fast for at least $%s or face the consequences!" % [PAINTINGS_TOTAL, target_sales]
 	intro_msg += "\nHit the gavel and input the starting price to begin!"
-	turn_manager.speak(intro_msg)
+	turn_manager.speak_sentence(intro_msg)
 
 	#build out the initialization process, which should:
 	# -- generate paintings and assign values
@@ -80,10 +80,10 @@ func destroy_painting():
 		cancel_bidding()
 		get_painting_display().move_painting_to_pile(%PaintingPileDiscard)
 		next_painting()
-		turn_manager.speak("Oh nooooooo! Took too long!\nTry to make it up on the next painting!")
+		turn_manager.speak_sentence("Oh nooooooo! Took too long!\nTry to make it up on the next painting!")
 	else:
 		turn_manager.restart_turn()
-		turn_manager.speak("Oops! Took too long! Quickly, try again!")
+		turn_manager.speak_sentence("Oops! Took too long! Quickly, try again!")
 
 
 func sell_painting():
@@ -91,7 +91,7 @@ func sell_painting():
 	move_painting_to_bidders_pile()
 	paintings[current_painting_idx].sold_for = current_bid
 	current_bid_display.set_text("Sold for $%s!" % [current_bid])
-	turn_manager.speak("Sold for $%s!" % [current_bid])
+	turn_manager.speak_sentence("Sold for $%s!" % [current_bid])
 	print("Congrats on selling your painting for $%s! You have made $%s so far." % [current_bid, get_total_sales()])
 
 
@@ -122,11 +122,11 @@ func end_auction():
 	#add in logic for displaying/transitioning to score screen
 	if get_total_sales() >= target_sales:
 		#add context specific score text?
-		turn_manager.speak("Congratulations! The auction house will run another day.")
+		turn_manager.speak_sentence("Congratulations! The auction house will run another day.")
 		emit_signal("won")
 	else:
 		#add context specific score text?
-		turn_manager.speak("You have failed. We must find a new auctioneer.")
+		turn_manager.speak_sentence("You have failed. We must find a new auctioneer.")
 		emit_signal("lost")
 
 
@@ -158,8 +158,6 @@ class PaintingInfo:
 	var sold_for := 0
 	var is_sold: bool:
 		get(): return sold_for > 0
-
->> >> >> > wip_astra137
 
 # OTHER THINGS TO ADD:
 # UI elements for score

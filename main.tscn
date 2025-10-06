@@ -195,9 +195,9 @@ size_flags_horizontal = 3
 
 [node name="PaintingPiles" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
-offset_left = 142.0
-offset_top = 242.0
-offset_right = 759.0
+offset_left = 86.0
+offset_top = 280.0
+offset_right = 847.0
 offset_bottom = 310.0
 theme_override_constants/separation = 24
 metadata/_edit_group_ = true
@@ -219,6 +219,30 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="PaintingPile5" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile6" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile7" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile8" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile9" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile10" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PaintingPile11" parent="PaintingPiles" instance=ExtResource("4_1u8w0")]
 layout_mode = 2
 size_flags_horizontal = 3
 
