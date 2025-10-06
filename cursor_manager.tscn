@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://6a4hl2twv0lj"]
+
+[ext_resource type="Script" uid="uid://dds738kgqrpux" path="res://cursor_manager.gd" id="1_vunjj"]
+
+[node name="CursorManager" type="Node"]
+script = ExtResource("1_vunjj")

@@ -87,6 +87,7 @@ func _handle_gavel_hit():
 
 func destroy_painting():
 	# Painting destruction animation/particle effect
+	$FailedPainting.play()
 	current_painting += 1
 	DisplayServer.tts_speak("Oh nooooooo! Took too long!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
 	DisplayServer.tts_speak("Try to make it up on the next painting!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
@@ -97,6 +98,7 @@ func sell_painting():
 	total_sales = total_sales + current_bid
 
 func next_painting(a: int):
+	$NextPainting.play()
 	starting_price = paintings[a]
 	current_bid = 0
 	
