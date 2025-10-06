@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="ld58"
-run/main_scene="uid://dt4nq0nkmjiit"
+run/main_scene="uid://q1x5v4q6uxsj"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [audio]
 
 general/text_to_speech=true
+
+[autoload]
+
+World="*res://world.gd"
 
 [display]
 
