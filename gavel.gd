@@ -27,6 +27,19 @@ var swing_start = Vector2(0, 0)
 			#$Sprite2D.position = gavel_root_position
 
 
+
 func _on_texture_button_button_down() -> void:
 	audio_player.play()
 	gavel_hit.emit()
+	$GavelAnimations.play("Press")
+	
+func _on_texture_button_mouse_entered() -> void:
+	$GavelAnimations.play("Hover")
+
+func _on_texture_button_mouse_exited() -> void:
+	#if $TextureButton.pressed:
+		$GavelAnimations.play("Unhover")
+		$GavelAnimations.play("Idle")
+	#else:
+		#$GavelAnimations.play("Hover", -1.0)
+		#$GavelAnimations.play("Idle")
