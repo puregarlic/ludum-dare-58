@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dt4nq0nkmjiit"]
+[gd_scene load_steps=20 format=3 uid="uid://dt4nq0nkmjiit"]
 
 [ext_resource type="Script" uid="uid://b5tcsve1oo5ht" path="res://game_manager.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cvqsf1nlfqwpr" path="res://assets/background/background.png" id="1_lquwl"]
@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://c1acpop6amvcl" path="res://audience_manager.tscn" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://b8key4hjaldui" path="res://turn_manager.tscn" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://d2142cf22t1lv" path="res://assets/buttons/button1.png" id="9_2cqfq"]
-[ext_resource type="Script" uid="uid://bg1vk1o2eq3fg" path="res://bark_buttons.gd" id="9_yaehf"]
+[ext_resource type="PackedScene" uid="uid://donkfeu1x888o" path="res://paintings/painting.tscn" id="9_kek77"]
+[ext_resource type="Script" path="res://bark_buttons.gd" id="9_yaehf"]
 [ext_resource type="Texture2D" uid="uid://ut655l8y8xmi" path="res://assets/buttons/button1pressed.png" id="10_yaehf"]
 [ext_resource type="Texture2D" uid="uid://c0iad21xtnjdd" path="res://assets/buttons/button3.png" id="11_074og"]
 [ext_resource type="Texture2D" uid="uid://dx4dadmb37khl" path="res://assets/buttons/button3pressed.png" id="12_cegan"]
@@ -22,7 +23,7 @@
 default_font = ExtResource("2_5vw27")
 default_font_size = 12
 
-[node name="Node2D" type="Node2D"]
+[node name="Main" type="Node"]
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(640, 360)
@@ -37,6 +38,9 @@ texture = ExtResource("2_7mycd")
 [node name="ChairsFront" type="Sprite2D" parent="Chairs"]
 position = Vector2(640, 360)
 texture = ExtResource("3_272bh")
+
+[node name="Painting" parent="." instance=ExtResource("9_kek77")]
+position = Vector2(1075, 130)
 
 [node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "current_bid_display")]
 script = ExtResource("1_ig7tw")
