@@ -4,6 +4,9 @@ class_name GameManager extends Node2D
 @export var desk: Desk
 @export var turn_manager: TurnManager
 
+signal lost
+signal won
+
 var paintings_sold = 0
 @export var paintings_total = 7
 
@@ -31,36 +34,36 @@ signal new_painting_displayed
 func _ready() -> void:
 	audience_manager.ask_accepted.connect(_handle_ask_accepted)
 	desk.gavel.gavel_hit.connect(_handle_gavel_hit)
-	
+
 	#paintings_total = randi_range(7,10)
 	target_sales = randi_range(2,5) * sales_magnitude
-	
+
 	var new_painting = 0
 	var new_painting_value: int
-	
+
 	while new_painting < paintings_total:
 		new_painting_value = (target_sales/randf_range(paintings_total - 2, paintings_total + 2))
 		new_painting_value = snappedi(new_painting_value, single_painting_magnitude)
 		print(str(new_painting_value))
 		paintings.append(new_painting_value)
 		new_painting += 1
-	
+
 	print(paintings)
 	print("You have " + str(paintings_total) + " paintings. Sell them for at least $" + str(target_sales) + " or face the consequences!")
 	print("Hit the gavel and input the starting price to begin!")
-	
+
 	DisplayServer.tts_speak("You have " + str(paintings_total) + " paintings. Sell them fast for at least $" + str(target_sales) + " or face the consequences!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
 	DisplayServer.tts_speak("Hit the gavel and input the starting price to begin!", turn_manager.voice_id, turn_manager.tts_volume, turn_manager.tts_pitch)
-	
+
 	next_painting(0)
 	#build out the initialization process, which should:
 	# -- generate paintings and assign values
 	# -- start the turn timer/auction timer
 	# ---- also add an auction timer
 	# -- have tts announcement of starting bid and start of auction
-	
-	
-	
+
+
+
 
 func _handle_gavel_hit():
 	if state == bidding_state.CLOSED:
@@ -81,7 +84,7 @@ func _handle_gavel_hit():
 				(print(str(state)))
 			else:
 				end_auction()
-				
+
 	else:
 		pass
 
@@ -101,7 +104,7 @@ func next_painting(a: int):
 	$NextPainting.play()
 	starting_price = paintings[a]
 	current_bid = 0
-	
+
 	# will need to add animation/image swap
 	new_painting_displayed.emit()
 
