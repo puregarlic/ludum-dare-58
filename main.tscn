@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dt4nq0nkmjiit"]
+[gd_scene load_steps=17 format=3 uid="uid://dt4nq0nkmjiit"]
 
 [ext_resource type="Script" uid="uid://b5tcsve1oo5ht" path="res://game_manager.gd" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cvqsf1nlfqwpr" path="res://assets/background/background.png" id="1_lquwl"]
@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://c1acpop6amvcl" path="res://audience_manager.tscn" id="6_272bh"]
 [ext_resource type="PackedScene" uid="uid://b8key4hjaldui" path="res://turn_manager.tscn" id="7_272bh"]
 [ext_resource type="Script" path="res://captions.gd" id="10_ryguw"]
-[ext_resource type="PackedScene" uid="uid://6a4hl2twv0lj" path="res://cursor_manager.tscn" id="20_82xsv"]
 [ext_resource type="AudioStream" uid="uid://b6u25i4ivxist" path="res://theme.ogg" id="22_ryguw"]
 
 [sub_resource type="Theme" id="Theme_272bh"]
@@ -46,34 +45,37 @@ texture = ExtResource("3_272bh")
 unique_name_in_owner = true
 
 [node name="PaintingDisplay7" parent="Paintings" instance=ExtResource("4_d13ii")]
-position = Vector2(1074, 136)
+position = Vector2(1074, 162)
 
 [node name="PaintingDisplay6" parent="Paintings" instance=ExtResource("4_d13ii")]
-position = Vector2(1074, 136)
+position = Vector2(1074, 162)
 
 [node name="PaintingDisplay5" parent="Paintings" instance=ExtResource("4_d13ii")]
-position = Vector2(1074, 136)
+position = Vector2(1074, 162)
 
 [node name="PaintingDisplay4" parent="Paintings" instance=ExtResource("4_d13ii")]
-position = Vector2(1074, 136)
+position = Vector2(1074, 162)
 
 [node name="PaintingDisplay3" parent="Paintings" instance=ExtResource("4_d13ii")]
-position = Vector2(1074, 136)
+position = Vector2(1074, 162)
 
 [node name="PaintingDisplay2" parent="Paintings" instance=ExtResource("4_d13ii")]
-position = Vector2(1074, 136)
+position = Vector2(1074, 162)
 
 [node name="PaintingDisplay1" parent="Paintings" instance=ExtResource("4_d13ii")]
 unique_name_in_owner = true
-position = Vector2(1074, 136)
+position = Vector2(1075, 162)
 
-[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "current_bid_display")]
+[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("audience_manager", "desk", "turn_manager", "current_bid_display", "quota_label", "starting_price_label", "going_price_label")]
 unique_name_in_owner = true
 script = ExtResource("1_ig7tw")
 audience_manager = NodePath("../AudienceManager")
 desk = NodePath("../Desk")
 turn_manager = NodePath("../TurnManager")
 current_bid_display = NodePath("../UI/RichTextLabel")
+quota_label = NodePath("../UI/Quota")
+starting_price_label = NodePath("../UI/StartingPrice")
+going_price_label = NodePath("../UI/GoingPrice")
 
 [node name="Timer" type="Timer" parent="GameManager"]
 wait_time = 300.0
@@ -117,17 +119,50 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("10_ryguw")
 
-[node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager", "bark_buttons") instance=ExtResource("6_272bh")]
+[node name="Quota" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 756.0
+offset_top = 13.0
+offset_right = 1256.0
+offset_bottom = 53.0
+text = "Quota: 500k  Progress: 50%"
+label_settings = SubResource("LabelSettings_ryguw")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_ryguw")
+
+[node name="StartingPrice" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 259.0
+offset_right = 1257.0
+offset_bottom = 299.0
+text = "Starting Price: 25k"
+label_settings = SubResource("LabelSettings_ryguw")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_ryguw")
+
+[node name="GoingPrice" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 296.0
+offset_right = 1257.0
+offset_bottom = 336.0
+text = "Asking: 50k"
+label_settings = SubResource("LabelSettings_ryguw")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_ryguw")
+
+[node name="AudienceManager" parent="." node_paths=PackedStringArray("desk", "game_manager") instance=ExtResource("6_272bh")]
 desk = NodePath("../Desk")
 game_manager = NodePath("../GameManager")
-bark_buttons = NodePath("")
 
 [node name="TurnManager" parent="." node_paths=PackedStringArray("desk", "captions", "audience_manager") instance=ExtResource("7_272bh")]
 desk = NodePath("../Desk")
 captions = NodePath("../UI/Captions")
 audience_manager = NodePath("../AudienceManager")
-
-[node name="CursorManager" parent="." instance=ExtResource("20_82xsv")]
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true

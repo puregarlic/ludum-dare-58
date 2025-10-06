@@ -16,12 +16,27 @@ var paintings: Array[PaintingInfo] = []
 var current_painting_idx := 0
 
 # tracker variables for bid markers, proposing bids happens between numpad and audience
-var current_bid := 0
-var starting_price := 0
-var final_bid := 0
+var current_bid := 0:
+	set(value):
+		if is_instance_valid(going_price_label):
+			going_price_label.display_caption("Bid: $%sk" % [floor(value / 1000.0)])
+var starting_price := 0:
+	set(value):
+		if is_instance_valid(starting_price_label):
+			if value == 0:
+				starting_price_label.display_caption("Starting Price: ")
+			else:
+				starting_price_label.display_caption("Starting Price: $%sk" % [floor(value / 1000.0)])
+var final_bid := 0:
+	set(value):
+		if is_instance_valid(going_price_label):
+			going_price_label.display_caption("Sold for $%sk!" % [floor(value / 1000.0)])
 @export var current_bid_display: RichTextLabel
 
-var target_sales := 0
+var target_sales := 0:
+	set(value):
+		if is_instance_valid(quota_label):
+			quota_label.display_caption("Quota: $%sk Progress: 0%%" % [floor(value / 1000.0)])
 #var total_sales: int = 0
 @export var sales_magnitude := 100000
 @export var single_painting_magnitude := 1000
@@ -30,6 +45,10 @@ var target_sales := 0
 # state tracker for a given painting's auction
 var bidding_open := false
 var state := bidding_state.CLOSED
+
+@export var quota_label: CaptionLabel
+@export var starting_price_label: CaptionLabel
+@export var going_price_label: CaptionLabel
 
 func _ready() -> void:
 	audience_manager.ask_accepted.connect(_handle_ask_accepted)
@@ -64,7 +83,8 @@ func _handle_gavel_hit():
 	match state:
 		bidding_state.CLOSED:
 			state = bidding_state.READY
-			current_bid_display.set_text("Starting price: $%s" % [starting_price])
+			#starting_price_label.display_caption("Starting price: $%s" % [starting_price])
+			#current_bid_display.set_text("Starting price: $%s" % [starting_price])
 		bidding_state.ASKING:
 			if current_bid != 0:
 				sell_painting()
@@ -90,8 +110,13 @@ func sell_painting():
 	cancel_bidding()
 	move_painting_to_bidders_pile()
 	paintings[current_painting_idx].sold_for = current_bid
-	current_bid_display.set_text("Sold for $%s!" % [current_bid])
+	#current_bid_display.set_text("Sold for $%s!" % [current_bid])
+	var total_sold = 0
+	for painting in paintings:
+		total_sold += painting.sold_for
 	turn_manager.speak_sentence("Sold for $%s!" % [current_bid])
+	@warning_ignore("integer_division")
+	quota_label.display_caption("Quota: $%sk Progress: %s%%" % [floor(target_sales / 1000.0), floor((total_sold / target_sales) * 100.0)])
 	print("Congrats on selling your painting for $%s! You have made $%s so far." % [current_bid, get_total_sales()])
 
 
@@ -109,13 +134,15 @@ func next_painting() -> bool:
 	var info := paintings[current_painting_idx]
 	starting_price = info.value
 	current_bid = 0
+	#going_price_label.display_caption("Current bid: $%s" % [current_bid])
 	$NextPainting.play()
 	get_painting_display().animate_show_painting()
 	return true
 
 
 func _handle_ask_accepted():
-	current_bid_display.set_text("Current bid: $" + str(current_bid))
+	pass
+	#current_bid_display.set_text("Current bid: $" + str(current_bid))
 
 
 func end_auction():
