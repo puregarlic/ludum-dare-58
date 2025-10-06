@@ -3,7 +3,6 @@ class_name AudienceManager extends Node2D
 @export var desk: Desk
 @export var timer: Timer
 @export var game_manager: GameManager
-@export var bark_buttons: BarkButtons
 
 signal ask_accepted
 var bark_critical := false
@@ -31,7 +30,7 @@ var latest_bidder: ArtCollector
 func _ready() -> void:
 	desk.numpad.ask_proposed.connect(_handle_ask_proposed)
 	timer.timeout.connect(_handle_bid_delay_timeout)
-	bark_buttons.auctioneer_bark.connect(_handle_auctioneer_bark)
+	desk.bark.bark.connect(_handle_auctioneer_bark)
 	desk.numpad.reminder_timer.timeout.connect(try_clear_currently_animated_collector)
 	desk.gavel.gavel_hit.connect(try_clear_currently_animated_collector)
 

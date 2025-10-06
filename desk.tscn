@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3 uid="uid://bohp0o2smdkwe"]
+[gd_scene load_steps=60 format=3 uid="uid://bohp0o2smdkwe"]
 
 [ext_resource type="Script" uid="uid://c2mrlu8d75ry4" path="res://gavel.gd" id="1_ep8l3"]
 [ext_resource type="Script" uid="uid://d2ophrxm0wtr6" path="res://desk.gd" id="1_yugeg"]
@@ -53,6 +53,9 @@
 [ext_resource type="Texture2D" uid="uid://cxwxmqnnbyl3s" path="res://assets/numpad/ask-depressed.png" id="28_4l1rv"]
 [ext_resource type="AudioStream" uid="uid://bvto7ghmy8j0o" path="res://assets/gavel/audio/invalid-bet.wav" id="31_v5y5a"]
 [ext_resource type="AudioStream" uid="uid://bq5yl788b424g" path="res://assets/numpad/ask-bet-final.wav" id="53_mq8ri"]
+[ext_resource type="Script" uid="uid://cwnif1u23aa2" path="res://bark.gd" id="54_bxpdm"]
+[ext_resource type="Texture2D" uid="uid://b6n841u18dddv" path="res://assets/buttons/button_up.png" id="55_8sdgr"]
+[ext_resource type="Texture2D" uid="uid://bdjfior4od5ub" path="res://assets/buttons/button_down.png" id="56_k4eer"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g470s"]
 animations = [{
@@ -149,7 +152,7 @@ bg_color = Color(0.5109665, 0, 0.077832855, 1)
 [sub_resource type="Theme" id="Theme_8sdgr"]
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_8sdgr")
 
-[node name="Desk" type="Control" node_paths=PackedStringArray("numpad", "gavel")]
+[node name="Desk" type="Control" node_paths=PackedStringArray("numpad", "gavel", "bark")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1280.0
@@ -157,6 +160,7 @@ offset_bottom = 720.0
 script = ExtResource("1_yugeg")
 numpad = NodePath("Numpad")
 gavel = NodePath("Gavel")
+bark = NodePath("Bark")
 
 [node name="Gavel" type="Node2D" parent="." node_paths=PackedStringArray("audio_player")]
 position = Vector2(825, 300)
@@ -319,7 +323,28 @@ theme = SubResource("Theme_8sdgr")
 theme_type_variation = &"Red"
 show_percentage = false
 
+[node name="Bark" type="Node2D" parent="."]
+script = ExtResource("54_bxpdm")
+
+[node name="BarkButton" type="TextureButton" parent="Bark"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 31.0
+offset_top = 348.0
+offset_right = 431.0
+offset_bottom = 748.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("55_8sdgr")
+texture_pressed = ExtResource("56_k4eer")
+
 [connection signal="button_down" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_button_down"]
 [connection signal="button_up" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_button_release"]
 [connection signal="mouse_entered" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_mouse_entered"]
 [connection signal="mouse_exited" from="Gavel/TextureButton" to="Gavel" method="_on_texture_button_mouse_exited"]
+[connection signal="button_down" from="Bark/BarkButton" to="Bark" method="_on_bark_button_button_down"]
+[connection signal="button_up" from="Bark/BarkButton" to="Bark" method="_on_bark_button_button_up"]
+[connection signal="pressed" from="Bark/BarkButton" to="Bark" method="_on_bark_button_pressed"]
