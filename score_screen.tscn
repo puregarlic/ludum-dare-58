@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cabsfveh1oc6i" path="res://assets/menus/final score/morshu-happy-large.png" id="1_juxjb"]
 [ext_resource type="Texture2D" uid="uid://d24dlalqmr6r0" path="res://assets/menus/final score/morshu-anger-large.png" id="2_3r2db"]
 
-[node name="Node2D" type="Node2D"]
+[node name="ScoreScreen" type="Node2D"]
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3

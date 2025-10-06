@@ -137,7 +137,8 @@ texture_hover = ExtResource("16_d13ii")
 
 [node name="CursorManager" parent="." instance=ExtResource("20_82xsv")]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
 stream = ExtResource("22_ryguw")
 volume_db = -14.0
 autoplay = true
